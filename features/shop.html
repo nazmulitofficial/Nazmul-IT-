@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop - Nazmul IT</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#000;
+color:#d1d5db;
+}
+
+/* Header */
+
+header{
+    background:#000;
+    border-bottom:1px solid #222;
+    padding:18px 20px;
+}
+
+.logo{
+    text-align:center;
+    font-size:32px;
+    font-weight:bold;
+    color:#ff8c00;
+    margin-bottom:15px;
+}
+
+nav{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:22px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:#ddd;
+    text-decoration:none;
+    font-size:17px;
+    font-weight:500;
+    padding:8px 12px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#ff8c00;
+}
+
+@media(max-width:768px)
+{
+    header{
+        padding:15px;
+    }
+
+    .logo{
+        font-size:26px;
+        margin-bottom:12px;
+    }
+
+    nav{
+        gap:12px;
+    }
+
+    nav a{
+        font-size:15px;
+        padding:6px 8px;
+    }
+}
+
+/* Shop Section */
+
+.shop-section{
+padding:50px 20px;
+}
+
+.container{
+max-width:1200px;
+margin:0 auto;
+}
+
+.shop-title{
+text-align:center;
+color:#ff8800;
+font-size:38px;
+margin-bottom:10px;
+}
+
+.shop-subtitle{
+text-align:center;
+color:#aaa;
+max-width:680px;
+margin:0 auto 40px auto;
+line-height:1.6;
+}
+
+.product-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+gap:25px;
+}
+
+.product-card{
+background:#111;
+border:1px solid #222;
+border-radius:15px;
+padding:22px;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+transition:.3s;
+}
+
+.product-card:hover{
+transform:translateY(-8px);
+border-color:#ff8800;
+}
+
+.product-img{
+width:100%;
+height:185px;
+background:#181818;
+border:1px solid #242424;
+border-radius:10px;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+margin-bottom:18px;
+color:#777;
+font-size:14px;
+}
+
+.product-img img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.product-category{
+display:inline-block;
+font-size:12px;
+color:#ff8c00;
+background:rgba(255,140,0,0.1);
+border:1px solid rgba(255,140,0,0.25);
+padding:4px 10px;
+border-radius:20px;
+margin-bottom:10px;
+width:fit-content;
+}
+
+.product-card h3{
+color:#fff;
+margin-bottom:10px;
+font-size:21px;
+}
+
+.product-desc{
+color:#bbb;
+line-height:1.6;
+margin-bottom:16px;
+font-size:14px;
+}
+
+.product-meta{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:18px;
+padding-top:12px;
+border-top:1px solid #222;
+}
+
+.product-price{
+color:#ff8c00;
+font-size:22px;
+font-weight:bold;
+}
+
+.product-shipping{
+color:#9ca3af;
+font-size:13px;
+}
+
+.buy-btn{
+display:block;
+width:100%;
+text-align:center;
+text-decoration:none;
+background:#ff8800;
+color:#fff;
+padding:11px 18px;
+border-radius:8px;
+font-weight:bold;
+transition:.3s;
+}
+
+.buy-btn:hover{
+background:#e67600;
+}
+
+/* Footer */
+
+footer{
+border-top:1px solid #222;
+padding:35px 20px;
+text-align:center;
+margin-top:60px;
+}
+
+.footer-links{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:15px;
+margin-bottom:20px;
+}
+
+.footer-links a{
+text-decoration:none;
+color:#ddd;
+padding:10px 15px;
+border:1px solid #333;
+border-radius:8px;
+transition:.3s;
+}
+
+.footer-links a:hover{
+color:#ff8800;
+border-color:#ff8800;
+}
+
+footer p{
+color:#888;
+}
+
+@media(max-width:768px)
+{
+    .shop-title{
+        font-size:30px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+<header>
+
+    <div class="logo">Nazmul IT</div>
+<nav>
+    <a href="../index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="tools.html">Tools</a>
+    <a href="courses.html">Courses</a>
+    <a href="shop.html">Shop</a>
+</nav>
+
+</header>
+
+<section class="shop-section">
+
+<div class="container">
+
+<h1 class="shop-title">Gadgets & Accessories Shop</h1>
+
+<p class="shop-subtitle">
+Browse curated tech gadgets, fast chargers, audio gear, and everyday desk accessories.
+</p>
+
+<div class="product-grid">
+
+<div class="product-card">
+    <div>
+        <div class="product-img">
+            <!-- <img src="/assets/products/charger.jpg" alt="65W GaN Fast Charger"> -->
+            <span>Product Image</span>
+        </div>
+        <span class="product-category">Charging</span>
+        <h3>65W GaN Fast Charger</h3>
+        <p class="product-desc">
+            Compact multi-port fast wall charger suitable for phones, tablets, and USB-C laptops with smart power protection.
+        </p>
+    </div>
+    <div>
+        <div class="product-meta">
+            <span class="product-price">$24.99</span>
+            <span class="product-shipping">Est. 7–15 days</span>
+        </div>
+        <a href="#checkout" class="buy-btn">Buy Now</a>
+    </div>
+</div>
+
+<div class="product-card">
+    <div>
+        <div class="product-img">
+            <!-- <img src="/assets/products/earbuds.jpg" alt="Wireless ENC Earbuds"> -->
+            <span>Product Image</span>
+        </div>
+        <span class="product-category">Audio</span>
+        <h3>Wireless ENC Earbuds</h3>
+        <p class="product-desc">
+            Lightweight Bluetooth earbuds with clear call noise reduction, low-latency mode, and long battery backup.
+        </p>
+    </div>
+    <div>
+        <div class="product-meta">
+            <span class="product-price">$19.99</span>
+            <span class="product-shipping">Est. 7–15 days</span>
+        </div>
+        <a href="#checkout" class="buy-btn">Buy Now</a>
+    </div>
+</div>
+
+<div class="product-card">
+    <div>
+        <div class="product-img">
+            <!-- <img src="/assets/products/cable.jpg" alt="240W Braided USB-C Cable"> -->
+            <span>Product Image</span>
+        </div>
+        <span class="product-category">Cables</span>
+        <h3>240W Braided USB-C Cable</h3>
+        <p class="product-desc">
+            Durable nylon-braided USB-C to USB-C cable built for high-wattage charging and reliable daily data transfer.
+        </p>
+    </div>
+    <div>
+        <div class="product-meta">
+            <span class="product-price">$9.99</span>
+            <span class="product-shipping">Est. 7–15 days</span>
+        </div>
+        <a href="#checkout" class="buy-btn">Buy Now</a>
+    </div>
+</div>
+
+<div class="product-card">
+    <div>
+        <div class="product-img">
+            <!-- <img src="/assets/products/desk-light.jpg" alt="LED Monitor Light Bar"> -->
+            <span>Product Image</span>
+        </div>
+        <span class="product-category">Desk Setup</span>
+        <h3>LED Monitor Light Bar</h3>
+        <p class="product-desc">
+            Space-saving screen light bar with adjustable brightness and color temperature to reduce eye strain at night.
+        </p>
+    </div>
+    <div>
+        <div class="product-meta">
+            <span class="product-price">$29.99</span>
+            <span class="product-shipping">Est. 7–15 days</span>
+        </div>
+        <a href="#checkout" class="buy-btn">Buy Now</a>
+    </div>
+</div>
+
+<div class="product-card">
+    <div>
+        <div class="product-img">
+            <!-- <img src="/assets/products/hub.jpg" alt="7-in-1 USB-C Hub"> -->
+            <span>Product Image</span>
+        </div>
+        <span class="product-category">Accessories</span>
+        <h3>7-in-1 USB-C Hub</h3>
+        <p class="product-desc">
+            Portable aluminum hub expanding a single USB-C port into HDMI, USB-A, and card reader connections.
+        </p>
+    </div>
+    <div>
+        <div class="product-meta">
+            <span class="product-price">$22.99</span>
+            <span class="product-shipping">Est. 7–15 days</span>
+        </div>
+        <a href="#checkout" class="buy-btn">Buy Now</a>
+    </div>
+</div>
+
+<div class="product-card">
+    <div>
+        <div class="product-img">
+            <!-- <img src="/assets/products/powerbank.jpg" alt="20000mAh PD Power Bank"> -->
+            <span>Product Image</span>
+        </div>
+        <span class="product-category">Charging</span>
+        <h3>20000mAh PD Power Bank</h3>
+        <p class="product-desc">
+            High-capacity portable power bank with fast charging support and clear digital battery percentage display.
+        </p>
+    </div>
+    <div>
+        <div class="product-meta">
+            <span class="product-price">$34.99</span>
+            <span class="product-shipping">Est. 7–15 days</span>
+        </div>
+        <a href="#checkout" class="buy-btn">Buy Now</a>
+    </div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>© 2026 Nazmul IT. All Rights Reserved.</p>
+
+</footer>
+
+</body>
+</html>
