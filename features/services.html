@@ -121,14 +121,38 @@ nav a:hover{
 
 .service-card h2{
     color:#ff8800;
-    margin-bottom:15px;
+    margin-bottom:14px;
     font-size:24px;
 }
 
 .service-card p{
     color:#9ca3af;
     line-height:1.7;
+    margin-bottom:18px;
+}
+
+.gig-meta{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
     margin-bottom:20px;
+}
+
+.gig-badge{
+    background:#1a1a1a;
+    border:1px solid #2e2e2e;
+    color:#e5e7eb;
+    font-size:13px;
+    font-weight:bold;
+    padding:6px 12px;
+    border-radius:999px;
+}
+
+.gig-price{
+    color:#ff9d2e;
+    border-color:rgba(255,136,0,0.45);
 }
 
 .order-btn{
@@ -218,6 +242,7 @@ footer{
     padding:6px 12px;
     border-radius:6px;
     margin-bottom:14px;
+    line-height:1.4;
 }
 
 .form-group{
@@ -290,13 +315,13 @@ footer{
 
 <header>
     <div class="logo">Nazmul IT</div>
- <nav>
-    <a href="../index.html">Home</a>
-    <a href="services.html">Services</a>
-    <a href="tools.html">Tools</a>
-    <a href="courses.html">Courses</a>
-    <a href="shop.html">Shop</a>
-</nav>
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="tools.html">Tools</a>
+        <a href="courses.html">Courses</a>
+        <a href="shop.html">Shop</a>
+    </nav>
 </header>
 
 <section class="hero">
@@ -308,33 +333,57 @@ footer{
     <div class="service-card">
         <div>
             <h2>YouTube Thumbnail Design</h2>
-            <p>Custom thumbnail designs that catch attention and increase click-through rates.</p>
+            <p>Custom thumbnail designs that catch attention, high-contrast typography, and clean visual composition for higher click-through rates.</p>
         </div>
-        <button type="button" class="order-btn" data-service="YouTube Thumbnail Design">Order Now</button>
+        <div>
+            <div class="gig-meta">
+                <span class="gig-badge gig-price">Price: $15</span>
+                <span class="gig-badge">Delivery: 24 Hours</span>
+            </div>
+            <button type="button" class="order-btn" data-service="YouTube Thumbnail Design" data-price="$15" data-delivery="24 Hours">Order Now</button>
+        </div>
     </div>
 
     <div class="service-card">
         <div>
             <h2>Social Media Ad Design</h2>
-            <p>High-converting ad creatives and promotional banners for Facebook, Instagram, and digital campaigns.</p>
+            <p>High-converting ad creatives and promotional banners for Facebook, Instagram, and digital campaigns with ready-to-post formats.</p>
         </div>
-        <button type="button" class="order-btn" data-service="Social Media Ad Design">Order Now</button>
+        <div>
+            <div class="gig-meta">
+                <span class="gig-badge gig-price">Price: $20</span>
+                <span class="gig-badge">Delivery: 2 Days</span>
+            </div>
+            <button type="button" class="order-btn" data-service="Social Media Ad Design" data-price="$20" data-delivery="2 Days">Order Now</button>
+        </div>
     </div>
 
     <div class="service-card">
         <div>
             <h2>Short Video Editing</h2>
-            <p>Fast-paced, engaging edits for YouTube Shorts, Reels, and TikToks designed for maximum retention.</p>
+            <p>Fast-paced, engaging edits for YouTube Shorts, Reels, and TikToks with captions, sound design, and pacing built for retention.</p>
         </div>
-        <button type="button" class="order-btn" data-service="Short Video Editing">Order Now</button>
+        <div>
+            <div class="gig-meta">
+                <span class="gig-badge gig-price">Price: $25</span>
+                <span class="gig-badge">Delivery: 2 Days</span>
+            </div>
+            <button type="button" class="order-btn" data-service="Short Video Editing" data-price="$25" data-delivery="2 Days">Order Now</button>
+        </div>
     </div>
 
     <div class="service-card">
         <div>
             <h2>Blog Video Editing</h2>
-            <p>Clean cuts, smooth transitions, sound balance, and storytelling edits for travel, lifestyle, and vlog videos.</p>
+            <p>Clean cuts, smooth transitions, color/sound balance, and storytelling edits for travel, lifestyle, and vlog videos.</p>
         </div>
-        <button type="button" class="order-btn" data-service="Blog Video Editing">Order Now</button>
+        <div>
+            <div class="gig-meta">
+                <span class="gig-badge gig-price">Price: $35</span>
+                <span class="gig-badge">Delivery: 3 Days</span>
+            </div>
+            <button type="button" class="order-btn" data-service="Blog Video Editing" data-price="$35" data-delivery="3 Days">Order Now</button>
+        </div>
     </div>
 </section>
 
@@ -345,16 +394,15 @@ footer{
         <h3>Order Form</h3>
         <div id="serviceBadge" class="selected-service-badge">Service: Selected Service</div>
 
-        <!-- Web3Forms Endpoint -->
-        <form id="orderForm" action="https://api.web3forms.com/submit" method="POST">
-            <!-- Web3Forms থেকে পাওয়া আপনার Access Key নিচে বসান -->
-            <input type="hidden" name="access_key" value="9f41c3cc-942b-419e-b1cd-fa90f0210935">
-            <input type="hidden" name="subject" value="New Order Request - Nazmul IT">
-            <input type="hidden" name="from_name" value="Nazmul IT Services">
-
+        <form id="orderForm">
             <div class="form-group">
                 <label for="serviceName">Selected Service</label>
                 <input type="text" id="serviceName" name="service" readonly required>
+            </div>
+
+            <div class="form-group">
+                <label for="servicePackage">Price & Delivery Time</label>
+                <input type="text" id="servicePackage" name="package_info" readonly>
             </div>
 
             <div class="form-group">
@@ -373,11 +421,11 @@ footer{
             </div>
 
             <div class="form-group">
-                <label for="orderDetails">Project Details</label>
-                <textarea id="orderDetails" name="project_details" rows="4" placeholder="Write your requirements, style, size, or reference links..." required></textarea>
+                <label for="orderDetails">Design & Project Details</label>
+                <textarea id="orderDetails" name="project_details" rows="4" placeholder="Describe your desired design, style, colors, size, or reference links..." required></textarea>
             </div>
 
-            <button type="submit" id="submitOrderBtn" class="submit-btn">Submit Order</button>
+            <button type="submit" id="submitOrderBtn" class="submit-btn">Proceed to Lemon Squeezy Checkout</button>
             <div id="formMessage" class="form-message"></div>
         </form>
     </div>
@@ -388,18 +436,28 @@ footer{
 </footer>
 
 <script>
+// প্রতিটি সার্ভিসের জন্য আপনার Lemon Squeezy চেকআউট লিংক নিচে বসান
+const LEMON_SQUEEZY_URLS = {
+    "YouTube Thumbnail Design": "https://your-store.lemonsqueezy.com/checkout/buy/YOUR-THUMBNAIL-UUID",
+    "Social Media Ad Design": "https://your-store.lemonsqueezy.com/checkout/buy/YOUR-AD-UUID",
+    "Short Video Editing": "https://your-store.lemonsqueezy.com/checkout/buy/YOUR-SHORT-VIDEO-UUID",
+    "Blog Video Editing": "https://your-store.lemonsqueezy.com/checkout/buy/YOUR-BLOG-VIDEO-UUID"
+};
+
 const orderButtons = document.querySelectorAll('.order-btn');
 const modal = document.getElementById('orderModal');
 const closeModalBtn = document.getElementById('closeModal');
 const serviceNameInput = document.getElementById('serviceName');
+const servicePackageInput = document.getElementById('servicePackage');
 const serviceBadge = document.getElementById('serviceBadge');
 const orderForm = document.getElementById('orderForm');
 const submitOrderBtn = document.getElementById('submitOrderBtn');
 const formMessage = document.getElementById('formMessage');
 
-function openOrderModal(service) {
+function openOrderModal(service, price, delivery) {
     serviceNameInput.value = service;
-    serviceBadge.textContent = `Service: ${service}`;
+    servicePackageInput.value = `${price} • Delivery: ${delivery}`;
+    serviceBadge.textContent = `${service} — ${price} (${delivery})`;
     formMessage.textContent = '';
     modal.classList.add('active');
     modal.setAttribute('aria-hidden', 'false');
@@ -413,7 +471,9 @@ function closeOrderModal() {
 orderButtons.forEach((button) => {
     button.addEventListener('click', () => {
         const service = button.getAttribute('data-service');
-        openOrderModal(service);
+        const price = button.getAttribute('data-price');
+        const delivery = button.getAttribute('data-delivery');
+        openOrderModal(service, price, delivery);
     });
 });
 
@@ -431,37 +491,35 @@ document.addEventListener('keydown', (event) => {
     }
 });
 
-orderForm.addEventListener('submit', async (event) => {
+orderForm.addEventListener('submit', (event) => {
     event.preventDefault();
-    submitOrderBtn.disabled = true;
-    submitOrderBtn.textContent = 'Sending...';
-    formMessage.style.color = '#ff9d2e';
-    formMessage.textContent = 'Submitting your order...';
 
-    const formData = new FormData(orderForm);
+    const service = serviceNameInput.value;
+    const baseCheckoutUrl = LEMON_SQUEEZY_URLS[service];
 
-    try {
-        const response = await fetch(orderForm.action, {
-            method: 'POST',
-            body: formData
-        });
-        const data = await response.json();
-
-        if (data.success) {
-            formMessage.style.color = '#4ade80';
-            formMessage.textContent = 'Your order has been sent! We will contact you soon to confirm.';
-            orderForm.reset();
-        } else {
-            formMessage.style.color = '#f87171';
-            formMessage.textContent = data.message || 'Could not send order. Please check your access key.';
-        }
-    } catch (error) {
+    if (!baseCheckoutUrl || baseCheckoutUrl.includes("YOUR-")) {
         formMessage.style.color = '#f87171';
-        formMessage.textContent = 'Connection error. Please try again.';
-    } finally {
-        submitOrderBtn.disabled = false;
-        submitOrderBtn.textContent = 'Submit Order';
+        formMessage.textContent = 'Please add your valid Lemon Squeezy checkout URL for this service in LEMON_SQUEEZY_URLS.';
+        return;
     }
+
+    submitOrderBtn.disabled = true;
+    submitOrderBtn.textContent = 'Redirecting to Lemon Squeezy...';
+    formMessage.style.color = '#ff9d2e';
+    formMessage.textContent = 'Opening secure Lemon Squeezy checkout...';
+
+    const name = document.getElementById('clientName').value.trim();
+    const email = document.getElementById('clientEmail').value.trim();
+    const contact = document.getElementById('clientContact').value.trim();
+    const details = document.getElementById('orderDetails').value.trim();
+
+    const checkoutUrl = new URL(baseCheckoutUrl);
+    if (name) checkoutUrl.searchParams.set('checkout[name]', name);
+    if (email) checkoutUrl.searchParams.set('checkout[email]', email);
+    checkoutUrl.searchParams.set('checkout[custom][phone_or_whatsapp]', contact);
+    checkoutUrl.searchParams.set('checkout[custom][project_details]', details);
+
+    window.location.href = checkoutUrl.toString();
 });
 </script>
 

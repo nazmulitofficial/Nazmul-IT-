@@ -6,21 +6,19 @@
 <title>Shop - Nazmul IT</title>
 
 <style>
-
 *{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial,sans-serif;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
 }
 
 body{
-background:#000;
-color:#d1d5db;
+    background:#000;
+    color:#d1d5db;
 }
 
 /* Header */
-
 header{
     background:#000;
     border-bottom:1px solid #222;
@@ -56,367 +54,779 @@ nav a:hover{
     color:#ff8c00;
 }
 
-@media(max-width:768px)
-{
-    header{
-        padding:15px;
-    }
-
-    .logo{
-        font-size:26px;
-        margin-bottom:12px;
-    }
-
-    nav{
-        gap:12px;
-    }
-
-    nav a{
-        font-size:15px;
-        padding:6px 8px;
-    }
+@media(max-width:768px){
+    header{ padding:15px; }
+    .logo{ font-size:26px; margin-bottom:12px; }
+    nav{ gap:12px; }
+    nav a{ font-size:15px; padding:6px 8px; }
 }
 
 /* Shop Section */
-
 .shop-section{
-padding:50px 20px;
+    padding:50px 20px;
 }
 
 .container{
-max-width:1200px;
-margin:0 auto;
+    max-width:1200px;
+    margin:0 auto;
 }
 
 .shop-title{
-text-align:center;
-color:#ff8800;
-font-size:38px;
-margin-bottom:10px;
+    text-align:center;
+    color:#ff8800;
+    font-size:38px;
+    margin-bottom:10px;
 }
 
 .shop-subtitle{
-text-align:center;
-color:#aaa;
-max-width:680px;
-margin:0 auto 40px auto;
-line-height:1.6;
+    text-align:center;
+    color:#aaa;
+    max-width:680px;
+    margin:0 auto 40px auto;
+    line-height:1.6;
 }
 
 .product-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
-gap:25px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+    gap:25px;
 }
 
 .product-card{
-background:#111;
-border:1px solid #222;
-border-radius:15px;
-padding:22px;
-display:flex;
-flex-direction:column;
-justify-content:space-between;
-transition:.3s;
+    background:#111;
+    border:1px solid #222;
+    border-radius:15px;
+    padding:22px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    transition:.3s;
 }
 
 .product-card:hover{
-transform:translateY(-8px);
-border-color:#ff8800;
+    transform:translateY(-8px);
+    border-color:#ff8800;
 }
 
 .product-img{
-width:100%;
-height:185px;
-background:#181818;
-border:1px solid #242424;
-border-radius:10px;
-display:flex;
-align-items:center;
-justify-content:center;
-overflow:hidden;
-margin-bottom:18px;
-color:#777;
-font-size:14px;
+    width:100%;
+    height:185px;
+    background:#181818;
+    border:1px solid #242424;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    margin-bottom:18px;
+    color:#777;
+    font-size:14px;
 }
 
 .product-img img{
-width:100%;
-height:100%;
-object-fit:cover;
+    width:100%;
+    height:100%;
+    object-fit:cover;
 }
 
 .product-category{
-display:inline-block;
-font-size:12px;
-color:#ff8c00;
-background:rgba(255,140,0,0.1);
-border:1px solid rgba(255,140,0,0.25);
-padding:4px 10px;
-border-radius:20px;
-margin-bottom:10px;
-width:fit-content;
+    display:inline-block;
+    font-size:12px;
+    color:#ff8c00;
+    background:rgba(255,140,0,0.1);
+    border:1px solid rgba(255,140,0,0.25);
+    padding:4px 10px;
+    border-radius:20px;
+    margin-bottom:10px;
+    width:fit-content;
 }
 
 .product-card h3{
-color:#fff;
-margin-bottom:10px;
-font-size:21px;
+    color:#fff;
+    margin-bottom:10px;
+    font-size:21px;
 }
 
 .product-desc{
-color:#bbb;
-line-height:1.6;
-margin-bottom:16px;
-font-size:14px;
+    color:#bbb;
+    line-height:1.6;
+    margin-bottom:6px;
+    font-size:14px;
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+}
+
+.product-desc.expanded{
+    display:block;
+    -webkit-line-clamp:unset;
+    overflow:visible;
+}
+
+.see-more-btn{
+    display:none;
+    background:none;
+    border:none;
+    color:#ff8c00;
+    font-size:13px;
+    font-weight:bold;
+    cursor:pointer;
+    padding:0 0 14px 0;
+    text-align:left;
+}
+
+.see-more-btn:hover{
+    text-decoration:underline;
 }
 
 .product-meta{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:18px;
-padding-top:12px;
-border-top:1px solid #222;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+    padding-top:12px;
+    border-top:1px solid #222;
 }
 
 .product-price{
-color:#ff8c00;
-font-size:22px;
-font-weight:bold;
+    color:#ff8800;
+    font-size:22px;
+    font-weight:bold;
 }
 
 .product-shipping{
-color:#9ca3af;
-font-size:13px;
+    color:#9ca3af;
+    font-size:13px;
 }
 
 .buy-btn{
-display:block;
-width:100%;
-text-align:center;
-text-decoration:none;
-background:#ff8800;
-color:#fff;
-padding:11px 18px;
-border-radius:8px;
-font-weight:bold;
-transition:.3s;
+    display:block;
+    width:100%;
+    text-align:center;
+    text-decoration:none;
+    background:#ff8800;
+    color:#fff;
+    padding:11px 18px;
+    border-radius:8px;
+    font-weight:bold;
+    border:none;
+    cursor:pointer;
+    font-size:15px;
+    transition:.3s;
 }
 
 .buy-btn:hover{
-background:#e67600;
+    background:#e67600;
+}
+
+/* Checkout Modal */
+.modal-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.82);
+    z-index:1000;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    overflow-y:auto;
+}
+
+.modal-overlay.active{
+    display:flex;
+}
+
+.modal-box{
+    background:#111;
+    border:1px solid #2a2a2a;
+    border-radius:15px;
+    width:100%;
+    max-width:520px;
+    padding:26px;
+    position:relative;
+    max-height:90vh;
+    overflow-y:auto;
+}
+
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:16px;
+    padding-bottom:12px;
+    border-bottom:1px solid #222;
+}
+
+.modal-header h2{
+    color:#ff8c00;
+    font-size:22px;
+}
+
+.close-modal-btn{
+    background:none;
+    border:none;
+    color:#aaa;
+    font-size:24px;
+    cursor:pointer;
+    line-height:1;
+    padding:0 4px;
+}
+
+.close-modal-btn:hover{
+    color:#fff;
+}
+
+.selected-product-summary{
+    background:#181818;
+    border:1px solid #262626;
+    border-radius:10px;
+    padding:12px 14px;
+    margin-bottom:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+.selected-product-name{
+    color:#fff;
+    font-weight:bold;
+    font-size:15px;
+}
+
+.selected-product-sub{
+    color:#9ca3af;
+    font-size:12px;
+    display:block;
+    margin-top:2px;
+}
+
+.selected-product-price{
+    color:#ff8800;
+    font-weight:bold;
+    font-size:17px;
+    white-space:nowrap;
+}
+
+.form-group{
+    margin-bottom:14px;
+}
+
+.form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+@media(max-width:540px){
+    .form-row{ grid-template-columns:1fr; }
+}
+
+.form-group label{
+    display:block;
+    color:#ddd;
+    font-size:13px;
+    margin-bottom:6px;
+    font-weight:bold;
+}
+
+.form-group input,
+.form-group textarea{
+    width:100%;
+    background:#0a0a0a;
+    border:1px solid #2b2b2b;
+    color:#fff;
+    padding:10px 12px;
+    border-radius:8px;
+    font-size:14px;
+    outline:none;
+    transition:0.2s;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button{
+    -webkit-appearance:none;
+    margin:0;
+}
+
+input[type="number"]{
+    -moz-appearance:textfield;
+    appearance:textfield;
+}
+
+.form-group input:focus,
+.form-group textarea:focus{
+    border-color:#ff8800;
+}
+
+.form-group textarea{
+    min-height:76px;
+    resize:vertical;
+}
+
+.form-error{
+    color:#ff5555;
+    font-size:13px;
+    margin-bottom:12px;
+    display:none;
+}
+
+.order-success-box{
+    text-align:center;
+    padding:12px 0;
+}
+
+.order-success-box h3{
+    color:#ff8c00;
+    font-size:22px;
+    margin-bottom:10px;
+}
+
+.tracking-code-pill{
+    display:inline-block;
+    background:rgba(255,140,0,0.14);
+    border:1px solid #ff8c00;
+    color:#ff8c00;
+    font-weight:bold;
+    padding:6px 12px;
+    border-radius:8px;
+    margin-bottom:12px;
+    font-size:14px;
+}
+
+.order-success-box p{
+    color:#ccc;
+    font-size:14px;
+    line-height:1.6;
+    margin-bottom:18px;
 }
 
 /* Footer */
-
 footer{
-border-top:1px solid #222;
-padding:35px 20px;
-text-align:center;
-margin-top:60px;
-}
-
-.footer-links{
-display:flex;
-justify-content:center;
-flex-wrap:wrap;
-gap:15px;
-margin-bottom:20px;
-}
-
-.footer-links a{
-text-decoration:none;
-color:#ddd;
-padding:10px 15px;
-border:1px solid #333;
-border-radius:8px;
-transition:.3s;
-}
-
-.footer-links a:hover{
-color:#ff8800;
-border-color:#ff8800;
+    border-top:1px solid #222;
+    padding:35px 20px;
+    text-align:center;
+    margin-top:60px;
 }
 
 footer p{
-color:#888;
+    color:#888;
 }
 
-@media(max-width:768px)
-{
-    .shop-title{
-        font-size:30px;
-    }
+@media(max-width:768px){
+    .shop-title{ font-size:30px; }
 }
-
 </style>
-
 </head>
 
 <body>
 <header>
-
     <div class="logo">Nazmul IT</div>
-<nav>
-    <a href="../index.html">Home</a>
-    <a href="services.html">Services</a>
-    <a href="tools.html">Tools</a>
-    <a href="courses.html">Courses</a>
-    <a href="shop.html">Shop</a>
-</nav>
-
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="tools.html">Tools</a>
+        <a href="courses.html">Courses</a>
+        <a href="shop.html">Shop</a>
+    </nav>
 </header>
 
 <section class="shop-section">
-
-<div class="container">
-
-<h1 class="shop-title">Gadgets & Accessories Shop</h1>
-
-<p class="shop-subtitle">
-Browse curated tech gadgets, fast chargers, audio gear, and everyday desk accessories.
-</p>
-
-<div class="product-grid">
-
-<div class="product-card">
-    <div>
-        <div class="product-img">
-            <!-- <img src="/assets/products/charger.jpg" alt="65W GaN Fast Charger"> -->
-            <span>Product Image</span>
-        </div>
-        <span class="product-category">Charging</span>
-        <h3>65W GaN Fast Charger</h3>
-        <p class="product-desc">
-            Compact multi-port fast wall charger suitable for phones, tablets, and USB-C laptops with smart power protection.
+    <div class="container">
+        <h1 class="shop-title">Gadgets & Accessories Shop</h1>
+        <p class="shop-subtitle">
+            Browse curated tech gadgets, fast chargers, audio gear, and everyday desk accessories.
         </p>
-    </div>
-    <div>
-        <div class="product-meta">
-            <span class="product-price">$24.99</span>
-            <span class="product-shipping">Est. 7–15 days</span>
-        </div>
-        <a href="#checkout" class="buy-btn">Buy Now</a>
-    </div>
-</div>
 
-<div class="product-card">
-    <div>
-        <div class="product-img">
-            <!-- <img src="/assets/products/earbuds.jpg" alt="Wireless ENC Earbuds"> -->
-            <span>Product Image</span>
-        </div>
-        <span class="product-category">Audio</span>
-        <h3>Wireless ENC Earbuds</h3>
-        <p class="product-desc">
-            Lightweight Bluetooth earbuds with clear call noise reduction, low-latency mode, and long battery backup.
-        </p>
-    </div>
-    <div>
-        <div class="product-meta">
-            <span class="product-price">$19.99</span>
-            <span class="product-shipping">Est. 7–15 days</span>
-        </div>
-        <a href="#checkout" class="buy-btn">Buy Now</a>
-    </div>
-</div>
+        <div class="product-grid">
+            <div class="product-card" data-name="65W GaN Fast Charger" data-price="24.99">
+                <div>
+                    <div class="product-img"><span>Product Image</span></div>
+                    <span class="product-category">Charging</span>
+                    <h3>65W GaN Fast Charger</h3>
+                    <p class="product-desc">
+                        Compact multi-port fast wall charger suitable for phones, tablets, and USB-C laptops with smart power protection.
+                    </p>
+                    <button type="button" class="see-more-btn">See More</button>
+                </div>
+                <div>
+                    <div class="product-meta">
+                        <span class="product-price">$24.99</span>
+                        <span class="product-shipping">Est. 7–15 days</span>
+                    </div>
+                    <button type="button" class="buy-btn">Buy Now</button>
+                </div>
+            </div>
 
-<div class="product-card">
-    <div>
-        <div class="product-img">
-            <!-- <img src="/assets/products/cable.jpg" alt="240W Braided USB-C Cable"> -->
-            <span>Product Image</span>
-        </div>
-        <span class="product-category">Cables</span>
-        <h3>240W Braided USB-C Cable</h3>
-        <p class="product-desc">
-            Durable nylon-braided USB-C to USB-C cable built for high-wattage charging and reliable daily data transfer.
-        </p>
-    </div>
-    <div>
-        <div class="product-meta">
-            <span class="product-price">$9.99</span>
-            <span class="product-shipping">Est. 7–15 days</span>
-        </div>
-        <a href="#checkout" class="buy-btn">Buy Now</a>
-    </div>
-</div>
+            <div class="product-card" data-name="Wireless ENC Earbuds" data-price="19.99">
+                <div>
+                    <div class="product-img"><span>Product Image</span></div>
+                    <span class="product-category">Audio</span>
+                    <h3>Wireless ENC Earbuds</h3>
+                    <p class="product-desc">
+                        Lightweight Bluetooth earbuds with clear call noise reduction, low-latency mode, and long battery backup.
+                    </p>
+                    <button type="button" class="see-more-btn">See More</button>
+                </div>
+                <div>
+                    <div class="product-meta">
+                        <span class="product-price">$19.99</span>
+                        <span class="product-shipping">Est. 7–15 days</span>
+                    </div>
+                    <button type="button" class="buy-btn">Buy Now</button>
+                </div>
+            </div>
 
-<div class="product-card">
-    <div>
-        <div class="product-img">
-            <!-- <img src="/assets/products/desk-light.jpg" alt="LED Monitor Light Bar"> -->
-            <span>Product Image</span>
-        </div>
-        <span class="product-category">Desk Setup</span>
-        <h3>LED Monitor Light Bar</h3>
-        <p class="product-desc">
-            Space-saving screen light bar with adjustable brightness and color temperature to reduce eye strain at night.
-        </p>
-    </div>
-    <div>
-        <div class="product-meta">
-            <span class="product-price">$29.99</span>
-            <span class="product-shipping">Est. 7–15 days</span>
-        </div>
-        <a href="#checkout" class="buy-btn">Buy Now</a>
-    </div>
-</div>
+            <div class="product-card" data-name="240W Braided USB-C Cable" data-price="9.99">
+                <div>
+                    <div class="product-img"><span>Product Image</span></div>
+                    <span class="product-category">Cables</span>
+                    <h3>240W Braided USB-C Cable</h3>
+                    <p class="product-desc">
+                        Durable nylon-braided USB-C to USB-C cable built for high-wattage charging and reliable daily data transfer.
+                    </p>
+                    <button type="button" class="see-more-btn">See More</button>
+                </div>
+                <div>
+                    <div class="product-meta">
+                        <span class="product-price">$9.99</span>
+                        <span class="product-shipping">Est. 7–15 days</span>
+                    </div>
+                    <button type="button" class="buy-btn">Buy Now</button>
+                </div>
+            </div>
 
-<div class="product-card">
-    <div>
-        <div class="product-img">
-            <!-- <img src="/assets/products/hub.jpg" alt="7-in-1 USB-C Hub"> -->
-            <span>Product Image</span>
-        </div>
-        <span class="product-category">Accessories</span>
-        <h3>7-in-1 USB-C Hub</h3>
-        <p class="product-desc">
-            Portable aluminum hub expanding a single USB-C port into HDMI, USB-A, and card reader connections.
-        </p>
-    </div>
-    <div>
-        <div class="product-meta">
-            <span class="product-price">$22.99</span>
-            <span class="product-shipping">Est. 7–15 days</span>
-        </div>
-        <a href="#checkout" class="buy-btn">Buy Now</a>
-    </div>
-</div>
+            <div class="product-card" data-name="LED Monitor Light Bar" data-price="29.99">
+                <div>
+                    <div class="product-img"><span>Product Image</span></div>
+                    <span class="product-category">Desk Setup</span>
+                    <h3>LED Monitor Light Bar</h3>
+                    <p class="product-desc">
+                        Space-saving screen light bar with adjustable brightness and color temperature to reduce eye strain at night.
+                    </p>
+                    <button type="button" class="see-more-btn">See More</button>
+                </div>
+                <div>
+                    <div class="product-meta">
+                        <span class="product-price">$29.99</span>
+                        <span class="product-shipping">Est. 7–15 days</span>
+                    </div>
+                    <button type="button" class="buy-btn">Buy Now</button>
+                </div>
+            </div>
 
-<div class="product-card">
-    <div>
-        <div class="product-img">
-            <!-- <img src="/assets/products/powerbank.jpg" alt="20000mAh PD Power Bank"> -->
-            <span>Product Image</span>
+            <div class="product-card" data-name="7-in-1 USB-C Hub" data-price="22.99">
+                <div>
+                    <div class="product-img"><span>Product Image</span></div>
+                    <span class="product-category">Accessories</span>
+                    <h3>7-in-1 USB-C Hub</h3>
+                    <p class="product-desc">
+                        Portable aluminum hub expanding a single USB-C port into HDMI, USB-A, and card reader connections.
+                    </p>
+                    <button type="button" class="see-more-btn">See More</button>
+                </div>
+                <div>
+                    <div class="product-meta">
+                        <span class="product-price">$22.99</span>
+                        <span class="product-shipping">Est. 7–15 days</span>
+                    </div>
+                    <button type="button" class="buy-btn">Buy Now</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-name="20000mAh PD Power Bank" data-price="34.99">
+                <div>
+                    <div class="product-img"><span>Product Image</span></div>
+                    <span class="product-category">Charging</span>
+                    <h3>20000mAh PD Power Bank</h3>
+                    <p class="product-desc">
+                        High-capacity portable power bank with fast charging support and clear digital battery percentage display.
+                    </p>
+                    <button type="button" class="see-more-btn">See More</button>
+                </div>
+                <div>
+                    <div class="product-meta">
+                        <span class="product-price">$34.99</span>
+                        <span class="product-shipping">Est. 7–15 days</span>
+                    </div>
+                    <button type="button" class="buy-btn">Buy Now</button>
+                </div>
+            </div>
         </div>
-        <span class="product-category">Charging</span>
-        <h3>20000mAh PD Power Bank</h3>
-        <p class="product-desc">
-            High-capacity portable power bank with fast charging support and clear digital battery percentage display.
-        </p>
     </div>
-    <div>
-        <div class="product-meta">
-            <span class="product-price">$34.99</span>
-            <span class="product-shipping">Est. 7–15 days</span>
-        </div>
-        <a href="#checkout" class="buy-btn">Buy Now</a>
-    </div>
-</div>
-
-</div>
-
-</div>
-
 </section>
 
+<!-- Checkout Modal -->
+<div class="modal-overlay" id="checkoutModal" aria-hidden="true">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2>Order Checkout</h2>
+            <button type="button" class="close-modal-btn" id="closeModalBtn" aria-label="Close">&times;</button>
+        </div>
+
+        <div class="selected-product-summary">
+            <div>
+                <span class="selected-product-name" id="modalProductName">Product</span>
+                <span class="selected-product-sub" id="modalUnitPriceText">Unit Price: $0.00</span>
+            </div>
+            <span class="selected-product-price" id="modalTotalPrice">$0.00</span>
+        </div>
+
+        <!-- Order Form -->
+        <form id="addressStepForm" novalidate>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="custName">Full Name *</label>
+                    <input type="text" id="custName" placeholder="Alex Morgan" required>
+                </div>
+                <div class="form-group">
+                    <label for="orderQuantity">Quantity *</label>
+                    <input type="number" id="orderQuantity" value="1" min="1" inputmode="numeric" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="custEmail">Email Address *</label>
+                    <input type="email" id="custEmail" placeholder="alex.morgan@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="custPhone">Phone Number *</label>
+                    <input type="tel" id="custPhone" placeholder="+1 555-234-5678" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="custCountry">Country *</label>
+                    <input type="text" id="custCountry" placeholder="United States" required>
+                </div>
+                <div class="form-group">
+                    <label for="custState">State / Province / Region *</label>
+                    <input type="text" id="custState" placeholder="California" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="exactAddress">Exact Delivery Address *</label>
+                <textarea id="exactAddress" placeholder="742 Sunset Blvd, Apt 4B, Los Angeles, CA 90028" required></textarea>
+            </div>
+
+            <div class="form-error" id="addressError">Please enter a valid quantity (1 or more), all required fields, and a valid email.</div>
+
+            <button type="submit" class="buy-btn" id="continueToPaymentBtn">Confirm & Continue to Payment</button>
+        </form>
+
+        <!-- Confirmation View (or redirect to external payment gateway URL) -->
+        <div id="orderSuccessBox" class="order-success-box" style="display:none;">
+            <h3>Order Created!</h3>
+            <div class="tracking-code-pill" id="trackingNumberBadge">Tracking ID: ---</div>
+            <p id="orderConfirmationDetails"></p>
+            <button type="button" class="buy-btn" id="doneModalBtn">Done</button>
+        </div>
+    </div>
+</div>
+
 <footer>
-
-<p>© 2026 Nazmul IT. All Rights Reserved.</p>
-
+    <p>© 2026 Nazmul IT. All Rights Reserved.</p>
 </footer>
 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".product-card").forEach(function (card) {
+        const desc = card.querySelector(".product-desc");
+        const btn = card.querySelector(".see-more-btn");
+        if (!desc || !btn) return;
+
+        if (desc.scrollHeight > desc.clientHeight + 2) {
+            btn.style.display = "inline-block";
+        }
+
+        btn.addEventListener("click", function () {
+            const expanded = desc.classList.toggle("expanded");
+            btn.textContent = expanded ? "See Less" : "See More";
+        });
+    });
+
+    const modal = document.getElementById("checkoutModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const doneModalBtn = document.getElementById("doneModalBtn");
+    const modalProductName = document.getElementById("modalProductName");
+    const modalUnitPriceText = document.getElementById("modalUnitPriceText");
+    const modalTotalPrice = document.getElementById("modalTotalPrice");
+
+    const addressForm = document.getElementById("addressStepForm");
+    const successBox = document.getElementById("orderSuccessBox");
+
+    const custName = document.getElementById("custName");
+    const orderQuantityInput = document.getElementById("orderQuantity");
+    const custEmail = document.getElementById("custEmail");
+    const custPhone = document.getElementById("custPhone");
+    const custCountry = document.getElementById("custCountry");
+    const custState = document.getElementById("custState");
+    const exactAddress = document.getElementById("exactAddress");
+
+    const addressError = document.getElementById("addressError");
+    const trackingNumberBadge = document.getElementById("trackingNumberBadge");
+    const orderConfirmationDetails = document.getElementById("orderConfirmationDetails");
+
+    const orderState = {
+        name: "",
+        unitPrice: 0,
+        qty: 1,
+        total: 0,
+        customer: null,
+        trackingId: ""
+    };
+
+    function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = String(text ?? "");
+        return div.innerHTML;
+    }
+
+    function generateTrackingId() {
+        const randomPart = Math.floor(100000 + Math.random() * 900000);
+        return "NIT-" + randomPart;
+    }
+
+    function readPositiveQty() {
+        const cleaned = String(orderQuantityInput.value || "").replace(/[^0-9]/g, "");
+        if (!cleaned) return 0;
+        const n = parseInt(cleaned, 10);
+        return Number.isNaN(n) || n < 1 ? 0 : n;
+    }
+
+    function renderOrderSummary(qtyToShow) {
+        const activeQty = qtyToShow && qtyToShow >= 1 ? qtyToShow : 1;
+        const activeTotal = orderState.unitPrice * activeQty;
+        modalProductName.textContent = orderState.name || "Selected Item";
+        modalUnitPriceText.textContent =
+            "Unit Price: $" + orderState.unitPrice.toFixed(2) + " × " + activeQty;
+        modalTotalPrice.textContent = "$" + activeTotal.toFixed(2);
+    }
+
+    orderQuantityInput.addEventListener("input", function () {
+        const cleaned = String(orderQuantityInput.value || "").replace(/[^0-9]/g, "");
+        if (orderQuantityInput.value !== cleaned) {
+            orderQuantityInput.value = cleaned;
+        }
+        const q = readPositiveQty();
+        if (q >= 1) {
+            orderState.qty = q;
+            orderState.total = orderState.unitPrice * q;
+        }
+        renderOrderSummary(q >= 1 ? q : 1);
+    });
+
+    function enterOrderFormView() {
+        addressForm.style.display = "block";
+        successBox.style.display = "none";
+        addressError.style.display = "none";
+        renderOrderSummary(orderState.qty || 1);
+    }
+
+    function startCheckout(card) {
+        const h3 = card ? card.querySelector("h3") : null;
+        const priceEl = card ? card.querySelector(".product-price") : null;
+
+        const name = (card && card.getAttribute("data-name")) ||
+            (h3 ? h3.textContent.trim() : "Selected Item");
+
+        const rawPrice = (card && card.getAttribute("data-price")) ||
+            (priceEl ? priceEl.textContent.replace(/[^0-9.]/g, "") : "0");
+
+        const unitPrice = parseFloat(rawPrice) || 0;
+
+        orderState.name = name;
+        orderState.unitPrice = unitPrice;
+        orderState.qty = 1;
+        orderState.total = unitPrice;
+        orderState.customer = null;
+        orderState.trackingId = "";
+
+        orderQuantityInput.value = "1";
+        enterOrderFormView();
+
+        modal.classList.add("active");
+        modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeCheckout() {
+        modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
+    }
+
+    document.querySelectorAll(".buy-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            startCheckout(btn.closest(".product-card"));
+        });
+    });
+
+    closeModalBtn.addEventListener("click", closeCheckout);
+    doneModalBtn.addEventListener("click", closeCheckout);
+
+    modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeCheckout();
+    });
+
+    addressForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const qtyVal = readPositiveQty();
+        const nameVal = custName.value.trim();
+        const emailVal = custEmail.value.trim();
+        const phoneVal = custPhone.value.trim();
+        const countryVal = custCountry.value.trim();
+        const stateVal = custState.value.trim();
+        const addressVal = exactAddress.value.trim();
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+
+        if (
+            qtyVal < 1 ||
+            !nameVal ||
+            !emailValid ||
+            !phoneVal ||
+            !countryVal ||
+            !stateVal ||
+            !addressVal
+        ) {
+            addressError.style.display = "block";
+            return;
+        }
+
+        addressError.style.display = "none";
+        orderState.qty = qtyVal;
+        orderState.total = orderState.unitPrice * qtyVal;
+        orderState.customer = {
+            name: nameVal,
+            email: emailVal,
+            phone: phoneVal,
+            country: countryVal,
+            state: stateVal,
+            address: addressVal
+        };
+
+        // When connecting a real payment gateway backend:
+        // send orderState to your server/cloud function and redirect to paymentGatewayUrl:
+        // window.location.href = paymentGatewayUrl;
+
+        orderState.trackingId = generateTrackingId();
+        addressForm.style.display = "none";
+        successBox.style.display = "block";
+        trackingNumberBadge.textContent = "Tracking ID: " + orderState.trackingId;
+
+        const c = orderState.customer;
+        orderConfirmationDetails.innerHTML =
+            "<strong>Product:</strong> " + escapeHtml(orderState.name) + "<br>" +
+            "<strong>Quantity:</strong> " + escapeHtml(orderState.qty) + "<br>" +
+            "<strong>Total Amount:</strong> $" + escapeHtml(orderState.total.toFixed(2)) + "<br>" +
+            "<strong>Customer:</strong> " + escapeHtml(c.name) + " (" + escapeHtml(c.phone) + ")<br>" +
+            "<strong>Address:</strong> " + escapeHtml(c.address) + ", " +
+            escapeHtml(c.state) + ", " + escapeHtml(c.country);
+    });
+});
+</script>
 </body>
 </html>
