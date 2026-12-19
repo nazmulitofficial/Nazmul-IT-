@@ -2,63 +2,83 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nazmulit.com/</loc>
+    <lastmod>2026-12-19</lastmod>
     <priority>1.0</priority>
   </url>
-  <url>
-    <loc>https://nazmulit.com/footer/about.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://nazmulit.com/footer/contact.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://nazmulit.com/footer/disclaimer.html</loc>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://nazmulit.com/footer/privacy-policy.html</loc>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://nazmulit.com/footer/terms-and-conditions.html</loc>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://nazmulit.com/features/blog.html</loc>
-    <priority>0.9</priority>
-  </url>
+
+  <!-- Features -->
   <url>
     <loc>https://nazmulit.com/features/courses.html</loc>
+    <lastmod>2026-12-19</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nazmulit.com/features/services.html</loc>
+    <lastmod>2026-12-19</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://nazmulit.com/features/shop.html</loc>
+    <lastmod>2026-12-19</lastmod>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://nazmulit.com/features/tools.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
 
+  <!-- Tool Categories -->
   <url>
     <loc>https://nazmulit.com/toolscatagory/calculator-tools.html</loc>
+    <lastmod>2026-12-19</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nazmulit.com/toolscatagory/code-tools.html</loc>
+    <lastmod>2026-12-19</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nazmulit.com/toolscatagory/image-tools.html</loc>
+    <lastmod>2026-12-19</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nazmulit.com/toolscatagory/text-tools.html</loc>
+    <lastmod>2026-12-19</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nazmulit.com/toolscatagory/unit-converter-tools.html</loc>
+    <lastmod>2026-12-19</lastmod>
     <priority>0.7</priority>
+  </url>
+
+  <!-- Footer Pages -->
+  <url>
+    <loc>https://nazmulit.com/footer/about.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://nazmulit.com/footer/contact.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://nazmulit.com/footer/disclaimer.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://nazmulit.com/footer/privacy-policy.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://nazmulit.com/footer/terms-and-conditions.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.3</priority>
   </url>
 </urlset>
