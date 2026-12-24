@@ -156,6 +156,7 @@ nav a:hover{
     align-items:center;
     justify-content:center;
     transition:0.2s;
+    z-index:2;
 }
 
 .img-nav-btn:hover{
@@ -179,6 +180,7 @@ nav a:hover{
     font-size:11px;
     padding:2px 7px;
     border-radius:10px;
+    z-index:2;
 }
 
 .product-category{
@@ -491,7 +493,6 @@ footer p{
             Browse curated tech gadgets, fast chargers, audio gear, and everyday desk accessories.
         </p>
 
-        <!-- Firestore থেকে শুধু isActive: true প্রোডাক্ট এখানে লোড হবে -->
         <div class="product-grid" id="productGrid">
             <p class="shop-status">Loading products...</p>
         </div>
@@ -514,7 +515,6 @@ footer p{
             <span class="selected-product-price" id="modalTotalPrice">$0.00</span>
         </div>
 
-        <!-- Order Form -->
         <form id="addressStepForm" novalidate>
             <div class="form-row">
                 <div class="form-group">
@@ -559,7 +559,6 @@ footer p{
             <button type="submit" class="buy-btn" id="continueToPaymentBtn">Confirm & Continue to Payment</button>
         </form>
 
-        <!-- Confirmation View -->
         <div id="orderSuccessBox" class="order-success-box" style="display:none;">
             <h3>Order Created!</h3>
             <div class="tracking-code-pill" id="trackingNumberBadge">Tracking ID: ---</div>
@@ -596,12 +595,25 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-const FALLBACK_IMAGE = "https://nazmulit.com/products/charger-65w.jpeg";
+const FALLBACK_IMAGE = "../products/1.jpeg";
+const productGalleries = new Map();
 
 function escapeHtml(text) {
     const div = document.createElement("div");
     div.textContent = String(text ?? "");
     return div.innerHTML;
+}
+
+function resolveImageUrl(url) {
+    const clean = String(url || "").trim();
+    if (!clean) return FALLBACK_IMAGE;
+    if (/^(https?:\/\/|data:|blob:|\/|\.\.\/)/i.test(clean)) {
+        return clean;
+    }
+    if (clean.startsWith("./")) {
+        return "../" + clean.slice(2);
+    }
+    return "../" + clean;
 }
 
 function initSeeMoreButtons() {
@@ -623,11 +635,8 @@ function initSeeMoreButtons() {
 
 function initCarouselArrows() {
     document.querySelectorAll(".product-card").forEach(function (card) {
-        const raw = card.getAttribute("data-images");
-        if (!raw) return;
-
-        let gallery = [];
-        try { gallery = JSON.parse(raw); } catch (e) { gallery = []; }
+        const docId = card.getAttribute("data-id");
+        const gallery = productGalleries.get(docId) || [];
         if (gallery.length <= 1) return;
 
         let index = 0;
@@ -636,9 +645,22 @@ function initCarouselArrows() {
         const prevBtn = card.querySelector(".img-nav-btn.prev");
         const nextBtn = card.querySelector(".img-nav-btn.next");
 
-        function updateSlide(nextIndex) {
+        if (!imgEl) return;
+
+      imgEl.addEventListener("error", function () {
+            console.warn("FAILED IMG:", imgEl.src);
+            if (imgEl.dataset.fallbackApplied === "1") return;
+            imgEl.dataset.fallbackApplied = "1";
+            imgEl.src = FALLBACK_IMAGE;
+        });
+
+    function updateSlide(nextIndex) {
             index = (nextIndex + gallery.length) % gallery.length;
-            imgEl.src = gallery[index];
+            const nextUrl = gallery[index];
+            console.log("Carousel slide:", docId, index + 1, "->", nextUrl);
+            imgEl.dataset.fallbackApplied = "0";
+        imgEl.removeAttribute("src");
+            imgEl.src = nextUrl;
             if (counterEl) counterEl.textContent = (index + 1) + "/" + gallery.length;
         }
 
@@ -673,6 +695,8 @@ async function loadProductsFromFirestore() {
             return;
         }
 
+        productGalleries.clear();
+
         const cardsHtml = snapshot.docs.map(function (doc) {
             const p = doc.data() || {};
             const title = p.title || "Untitled Product";
@@ -683,12 +707,16 @@ async function loadProductsFromFirestore() {
 
             const rawImages = Array.isArray(p.images) && p.images.length
                 ? p.images
-                : (p.imageUrl ? [p.imageUrl] : [FALLBACK_IMAGE]);
+                : (Array.isArray(p.imageUrl) && p.imageUrl.length
+                    ? p.imageUrl
+                    : (p.imageUrl ? [p.imageUrl] : [FALLBACK_IMAGE]));
 
             const gallery = rawImages
-                .map(function (u) { return String(u || "").trim(); })
+                .map(function (u) { return resolveImageUrl(u); })
                 .filter(Boolean);
             if (!gallery.length) gallery.push(FALLBACK_IMAGE);
+
+            productGalleries.set(doc.id, gallery);
 
             const hasMultiple = gallery.length > 1;
             const arrowsHtml = hasMultiple
@@ -700,10 +728,10 @@ async function loadProductsFromFirestore() {
                 : "";
 
             return `
-                <div class="product-card" data-id="${escapeHtml(doc.id)}" data-name="${escapeHtml(title)}" data-price="${escapeHtml(numericPrice.toFixed(2))}" data-images='${escapeHtml(JSON.stringify(gallery))}'>
+                <div class="product-card" data-id="${escapeHtml(doc.id)}" data-name="${escapeHtml(title)}" data-price="${escapeHtml(numericPrice.toFixed(2))}">
                     <div>
                         <div class="product-img">
-                            <img src="${escapeHtml(gallery[0])}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.onerror=null;this.src='${escapeHtml(FALLBACK_IMAGE)}';">
+                            <img src="${escapeHtml(gallery[0])}" alt="${escapeHtml(title)}" onerror="this.onerror=null;this.src='${escapeHtml(FALLBACK_IMAGE)}';">
                             ${arrowsHtml}
                         </div>
                         <span class="product-category">${escapeHtml(category)}</span>
@@ -835,7 +863,6 @@ document.addEventListener("DOMContentLoaded", function () {
         modal.setAttribute("aria-hidden", "true");
     }
 
-    // ডাইনামিক কার্ডের Buy Now বাটনের জন্য event delegation
     document.addEventListener("click", function (e) {
         const btn = e.target.closest(".buy-btn");
         if (!btn || btn.closest("#checkoutModal")) return;
