@@ -659,7 +659,7 @@ function initCarouselArrows() {
             const nextUrl = gallery[index];
             console.log("Carousel slide:", docId, index + 1, "->", nextUrl);
             imgEl.dataset.fallbackApplied = "0";
-        imgEl.removeAttribute("src");
+        
             imgEl.src = nextUrl;
             if (counterEl) counterEl.textContent = (index + 1) + "/" + gallery.length;
         }
