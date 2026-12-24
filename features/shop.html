@@ -86,6 +86,14 @@ nav a:hover{
     line-height:1.6;
 }
 
+.shop-status{
+    grid-column:1 / -1;
+    text-align:center;
+    color:#aaa;
+    padding:30px 15px;
+    font-size:16px;
+}
+
 .product-grid{
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
@@ -439,120 +447,9 @@ footer p{
             Browse curated tech gadgets, fast chargers, audio gear, and everyday desk accessories.
         </p>
 
-        <div class="product-grid">
-            <div class="product-card" data-name="65W GaN Fast Charger" data-price="24.99">
-                <div>
-                    <div class="product-img"><span>Product Image</span></div>
-                    <span class="product-category">Charging</span>
-                    <h3>65W GaN Fast Charger</h3>
-                    <p class="product-desc">
-                        Compact multi-port fast wall charger suitable for phones, tablets, and USB-C laptops with smart power protection.
-                    </p>
-                    <button type="button" class="see-more-btn">See More</button>
-                </div>
-                <div>
-                    <div class="product-meta">
-                        <span class="product-price">$24.99</span>
-                        <span class="product-shipping">Est. 7–15 days</span>
-                    </div>
-                    <button type="button" class="buy-btn">Buy Now</button>
-                </div>
-            </div>
-
-            <div class="product-card" data-name="Wireless ENC Earbuds" data-price="19.99">
-                <div>
-                    <div class="product-img"><span>Product Image</span></div>
-                    <span class="product-category">Audio</span>
-                    <h3>Wireless ENC Earbuds</h3>
-                    <p class="product-desc">
-                        Lightweight Bluetooth earbuds with clear call noise reduction, low-latency mode, and long battery backup.
-                    </p>
-                    <button type="button" class="see-more-btn">See More</button>
-                </div>
-                <div>
-                    <div class="product-meta">
-                        <span class="product-price">$19.99</span>
-                        <span class="product-shipping">Est. 7–15 days</span>
-                    </div>
-                    <button type="button" class="buy-btn">Buy Now</button>
-                </div>
-            </div>
-
-            <div class="product-card" data-name="240W Braided USB-C Cable" data-price="9.99">
-                <div>
-                    <div class="product-img"><span>Product Image</span></div>
-                    <span class="product-category">Cables</span>
-                    <h3>240W Braided USB-C Cable</h3>
-                    <p class="product-desc">
-                        Durable nylon-braided USB-C to USB-C cable built for high-wattage charging and reliable daily data transfer.
-                    </p>
-                    <button type="button" class="see-more-btn">See More</button>
-                </div>
-                <div>
-                    <div class="product-meta">
-                        <span class="product-price">$9.99</span>
-                        <span class="product-shipping">Est. 7–15 days</span>
-                    </div>
-                    <button type="button" class="buy-btn">Buy Now</button>
-                </div>
-            </div>
-
-            <div class="product-card" data-name="LED Monitor Light Bar" data-price="29.99">
-                <div>
-                    <div class="product-img"><span>Product Image</span></div>
-                    <span class="product-category">Desk Setup</span>
-                    <h3>LED Monitor Light Bar</h3>
-                    <p class="product-desc">
-                        Space-saving screen light bar with adjustable brightness and color temperature to reduce eye strain at night.
-                    </p>
-                    <button type="button" class="see-more-btn">See More</button>
-                </div>
-                <div>
-                    <div class="product-meta">
-                        <span class="product-price">$29.99</span>
-                        <span class="product-shipping">Est. 7–15 days</span>
-                    </div>
-                    <button type="button" class="buy-btn">Buy Now</button>
-                </div>
-            </div>
-
-            <div class="product-card" data-name="7-in-1 USB-C Hub" data-price="22.99">
-                <div>
-                    <div class="product-img"><span>Product Image</span></div>
-                    <span class="product-category">Accessories</span>
-                    <h3>7-in-1 USB-C Hub</h3>
-                    <p class="product-desc">
-                        Portable aluminum hub expanding a single USB-C port into HDMI, USB-A, and card reader connections.
-                    </p>
-                    <button type="button" class="see-more-btn">See More</button>
-                </div>
-                <div>
-                    <div class="product-meta">
-                        <span class="product-price">$22.99</span>
-                        <span class="product-shipping">Est. 7–15 days</span>
-                    </div>
-                    <button type="button" class="buy-btn">Buy Now</button>
-                </div>
-            </div>
-
-            <div class="product-card" data-name="20000mAh PD Power Bank" data-price="34.99">
-                <div>
-                    <div class="product-img"><span>Product Image</span></div>
-                    <span class="product-category">Charging</span>
-                    <h3>20000mAh PD Power Bank</h3>
-                    <p class="product-desc">
-                        High-capacity portable power bank with fast charging support and clear digital battery percentage display.
-                    </p>
-                    <button type="button" class="see-more-btn">See More</button>
-                </div>
-                <div>
-                    <div class="product-meta">
-                        <span class="product-price">$34.99</span>
-                        <span class="product-shipping">Est. 7–15 days</span>
-                    </div>
-                    <button type="button" class="buy-btn">Buy Now</button>
-                </div>
-            </div>
+        <!-- Firestore থেকে শুধু isActive: true প্রোডাক্ট এখানে লোড হবে -->
+        <div class="product-grid" id="productGrid">
+            <p class="shop-status">Loading products...</p>
         </div>
     </div>
 </section>
@@ -618,7 +515,7 @@ footer p{
             <button type="submit" class="buy-btn" id="continueToPaymentBtn">Confirm & Continue to Payment</button>
         </form>
 
-        <!-- Confirmation View (or redirect to external payment gateway URL) -->
+        <!-- Confirmation View -->
         <div id="orderSuccessBox" class="order-success-box" style="display:none;">
             <h3>Order Created!</h3>
             <div class="tracking-code-pill" id="trackingNumberBadge">Tracking ID: ---</div>
@@ -632,8 +529,38 @@ footer p{
     <p>© 2026 Nazmul IT. All Rights Reserved.</p>
 </footer>
 
-<script>
-document.addEventListener("DOMContentLoaded", function () {
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+    getFirestore,
+    collection,
+    query,
+    where,
+    getDocs
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDiEwPU0ZG3Pp6Fd6D8MpjLhfJwNhxtx_s",
+  authDomain: "nazmul-it-shop.firebaseapp.com",
+  projectId: "nazmul-it-shop",
+  storageBucket: "nazmul-it-shop.firebasestorage.app",
+  messagingSenderId: "388368436747",
+  appId: "1:388368436747:web:f6f226e65780266272010e",
+  measurementId: "G-4EWL99ZYW4"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const FALLBACK_IMAGE = "https://nazmulit.com/products/charger-65w.jpeg";
+
+function escapeHtml(text) {
+    const div = document.createElement("div");
+    div.textContent = String(text ?? "");
+    return div.innerHTML;
+}
+
+function initSeeMoreButtons() {
     document.querySelectorAll(".product-card").forEach(function (card) {
         const desc = card.querySelector(".product-desc");
         const btn = card.querySelector(".see-more-btn");
@@ -648,7 +575,64 @@ document.addEventListener("DOMContentLoaded", function () {
             btn.textContent = expanded ? "See Less" : "See More";
         });
     });
+}
 
+async function loadProductsFromFirestore() {
+    const grid = document.getElementById("productGrid");
+    if (!grid) return;
+
+    try {
+        const q = query(
+            collection(db, "nazmulitshop"),
+            where("isActive", "==", true)
+        );
+        const snapshot = await getDocs(q);
+
+        if (snapshot.empty) {
+            grid.innerHTML = `<p class="shop-status">No active products available right now.</p>`;
+            return;
+        }
+
+        const cardsHtml = snapshot.docs.map(function (doc) {
+            const p = doc.data() || {};
+            const title = p.title || "Untitled Product";
+            const category = p.category || "General";
+            const description = p.description || "";
+            const shippingEstimate = p.shippingEstimate || "Est. 7–15 days";
+            const numericPrice = typeof p.price === "number" ? p.price : (parseFloat(p.price) || 0);
+            const imageUrl = (p.imageUrl && String(p.imageUrl).trim()) ? String(p.imageUrl).trim() : FALLBACK_IMAGE;
+
+            return `
+                <div class="product-card" data-id="${escapeHtml(doc.id)}" data-name="${escapeHtml(title)}" data-price="${escapeHtml(numericPrice.toFixed(2))}">
+                    <div>
+                        <div class="product-img">
+                            <img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.onerror=null;this.src='${escapeHtml(FALLBACK_IMAGE)}';">
+                        </div>
+                        <span class="product-category">${escapeHtml(category)}</span>
+                        <h3>${escapeHtml(title)}</h3>
+                        <p class="product-desc">${escapeHtml(description)}</p>
+                        <button type="button" class="see-more-btn">See More</button>
+                    </div>
+                    <div>
+                        <div class="product-meta">
+                            <span class="product-price">$${escapeHtml(numericPrice.toFixed(2))}</span>
+                            <span class="product-shipping">${escapeHtml(shippingEstimate)}</span>
+                        </div>
+                        <button type="button" class="buy-btn">Buy Now</button>
+                    </div>
+                </div>
+            `;
+        });
+
+        grid.innerHTML = cardsHtml.join("");
+        initSeeMoreButtons();
+    } catch (error) {
+        console.error("Failed to load products:", error);
+        grid.innerHTML = `<p class="shop-status">Could not load products right now.</p>`;
+    }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
     const modal = document.getElementById("checkoutModal");
     const closeModalBtn = document.getElementById("closeModalBtn");
     const doneModalBtn = document.getElementById("doneModalBtn");
@@ -679,12 +663,6 @@ document.addEventListener("DOMContentLoaded", function () {
         customer: null,
         trackingId: ""
     };
-
-    function escapeHtml(text) {
-        const div = document.createElement("div");
-        div.textContent = String(text ?? "");
-        return div.innerHTML;
-    }
 
     function generateTrackingId() {
         const randomPart = Math.floor(100000 + Math.random() * 900000);
@@ -758,10 +736,12 @@ document.addEventListener("DOMContentLoaded", function () {
         modal.setAttribute("aria-hidden", "true");
     }
 
-    document.querySelectorAll(".buy-btn").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-            startCheckout(btn.closest(".product-card"));
-        });
+    // ডাইনামিক কার্ডের Buy Now বাটনের জন্য event delegation
+    document.addEventListener("click", function (e) {
+        const btn = e.target.closest(".buy-btn");
+        if (!btn || btn.closest("#checkoutModal")) return;
+        const card = btn.closest(".product-card");
+        if (card) startCheckout(card);
     });
 
     closeModalBtn.addEventListener("click", closeCheckout);
@@ -808,10 +788,6 @@ document.addEventListener("DOMContentLoaded", function () {
             address: addressVal
         };
 
-        // When connecting a real payment gateway backend:
-        // send orderState to your server/cloud function and redirect to paymentGatewayUrl:
-        // window.location.href = paymentGatewayUrl;
-
         orderState.trackingId = generateTrackingId();
         addressForm.style.display = "none";
         successBox.style.display = "block";
@@ -826,6 +802,8 @@ document.addEventListener("DOMContentLoaded", function () {
             "<strong>Address:</strong> " + escapeHtml(c.address) + ", " +
             escapeHtml(c.state) + ", " + escapeHtml(c.country);
     });
+
+    loadProductsFromFirestore();
 });
 </script>
 </body>
