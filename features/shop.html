@@ -104,7 +104,7 @@ nav a:hover{
     background:#111;
     border:1px solid #222;
     border-radius:15px;
-    padding:22px;
+    padding:20px;
     display:flex;
     flex-direction:column;
     justify-content:space-between;
@@ -119,14 +119,15 @@ nav a:hover{
 .product-img{
     position:relative;
     width:100%;
-    height:185px;
-    background:#181818;
+    height:240px;
+    background:#0b0b0b;
     border:1px solid #242424;
     border-radius:10px;
     display:flex;
     align-items:center;
     justify-content:center;
     overflow:hidden;
+    padding:8px;
     margin-bottom:18px;
     color:#777;
     font-size:14px;
@@ -135,8 +136,10 @@ nav a:hover{
 .product-img img{
     width:100%;
     height:100%;
-    object-fit:cover;
+    object-fit:contain;
+    border-radius:6px;
     display:block;
+    cursor:zoom-in;
 }
 
 .img-nav-btn{
@@ -163,13 +166,8 @@ nav a:hover{
     background:#ff8800;
 }
 
-.img-nav-btn.prev{
-    left:8px;
-}
-
-.img-nav-btn.next{
-    right:8px;
-}
+.img-nav-btn.prev{ left:8px; }
+.img-nav-btn.next{ right:8px; }
 
 .img-counter{
     position:absolute;
@@ -230,9 +228,7 @@ nav a:hover{
     text-align:left;
 }
 
-.see-more-btn:hover{
-    text-decoration:underline;
-}
+.see-more-btn:hover{ text-decoration:underline; }
 
 .product-meta{
     display:flex;
@@ -270,9 +266,7 @@ nav a:hover{
     transition:.3s;
 }
 
-.buy-btn:hover{
-    background:#e67600;
-}
+.buy-btn:hover{ background:#e67600; }
 
 /* Checkout Modal */
 .modal-overlay{
@@ -287,9 +281,7 @@ nav a:hover{
     overflow-y:auto;
 }
 
-.modal-overlay.active{
-    display:flex;
-}
+.modal-overlay.active{ display:flex; }
 
 .modal-box{
     background:#111;
@@ -312,10 +304,7 @@ nav a:hover{
     border-bottom:1px solid #222;
 }
 
-.modal-header h2{
-    color:#ff8c00;
-    font-size:22px;
-}
+.modal-header h2{ color:#ff8c00; font-size:22px; }
 
 .close-modal-btn{
     background:none;
@@ -327,9 +316,7 @@ nav a:hover{
     padding:0 4px;
 }
 
-.close-modal-btn:hover{
-    color:#fff;
-}
+.close-modal-btn:hover{ color:#fff; }
 
 .selected-product-summary{
     background:#181818;
@@ -343,29 +330,11 @@ nav a:hover{
     gap:10px;
 }
 
-.selected-product-name{
-    color:#fff;
-    font-weight:bold;
-    font-size:15px;
-}
+.selected-product-name{ color:#fff; font-weight:bold; font-size:15px; }
+.selected-product-sub{ color:#9ca3af; font-size:12px; display:block; margin-top:2px; }
+.selected-product-price{ color:#ff8800; font-weight:bold; font-size:17px; white-space:nowrap; }
 
-.selected-product-sub{
-    color:#9ca3af;
-    font-size:12px;
-    display:block;
-    margin-top:2px;
-}
-
-.selected-product-price{
-    color:#ff8800;
-    font-weight:bold;
-    font-size:17px;
-    white-space:nowrap;
-}
-
-.form-group{
-    margin-bottom:14px;
-}
+.form-group{ margin-bottom:14px; }
 
 .form-row{
     display:grid;
@@ -373,9 +342,7 @@ nav a:hover{
     gap:12px;
 }
 
-@media(max-width:540px){
-    .form-row{ grid-template-columns:1fr; }
-}
+@media(max-width:540px){ .form-row{ grid-template-columns:1fr; } }
 
 .form-group label{
     display:block;
@@ -404,38 +371,13 @@ input[type="number"]::-webkit-inner-spin-button{
     margin:0;
 }
 
-input[type="number"]{
-    -moz-appearance:textfield;
-    appearance:textfield;
-}
+input[type="number"]{ -moz-appearance:textfield; appearance:textfield; }
+.form-group input:focus, .form-group textarea:focus{ border-color:#ff8800; }
+.form-group textarea{ min-height:76px; resize:vertical; }
 
-.form-group input:focus,
-.form-group textarea:focus{
-    border-color:#ff8800;
-}
-
-.form-group textarea{
-    min-height:76px;
-    resize:vertical;
-}
-
-.form-error{
-    color:#ff5555;
-    font-size:13px;
-    margin-bottom:12px;
-    display:none;
-}
-
-.order-success-box{
-    text-align:center;
-    padding:12px 0;
-}
-
-.order-success-box h3{
-    color:#ff8c00;
-    font-size:22px;
-    margin-bottom:10px;
-}
+.form-error{ color:#ff5555; font-size:13px; margin-bottom:12px; display:none; }
+.order-success-box{ text-align:center; padding:12px 0; }
+.order-success-box h3{ color:#ff8c00; font-size:22px; margin-bottom:10px; }
 
 .tracking-code-pill{
     display:inline-block;
@@ -449,14 +391,77 @@ input[type="number"]{
     font-size:14px;
 }
 
-.order-success-box p{
-    color:#ccc;
-    font-size:14px;
-    line-height:1.6;
-    margin-bottom:18px;
+.order-success-box p{ color:#ccc; font-size:14px; line-height:1.6; margin-bottom:18px; }
+
+/* Fullscreen Image Lightbox */
+.lightbox-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.92);
+    z-index:2000;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
 }
 
-/* Footer */
+.lightbox-overlay.active{ display:flex; }
+
+.lightbox-img{
+    max-width:92vw;
+    max-height:85vh;
+    object-fit:contain;
+    border-radius:10px;
+    border:1px solid #2b2b2b;
+    background:#0b0b0b;
+}
+
+.lightbox-close{
+    position:fixed;
+    top:18px;
+    right:22px;
+    width:42px;
+    height:42px;
+    border:none;
+    border-radius:50%;
+    background:rgba(255,255,255,0.12);
+    color:#fff;
+    font-size:26px;
+    cursor:pointer;
+}
+
+.lightbox-close:hover{ background:#ff8800; }
+
+.lightbox-nav{
+    position:fixed;
+    top:50%;
+    transform:translateY(-50%);
+    width:46px;
+    height:46px;
+    border:none;
+    border-radius:50%;
+    background:rgba(0,0,0,0.72);
+    color:#fff;
+    font-size:20px;
+    cursor:pointer;
+}
+
+.lightbox-nav:hover{ background:#ff8800; }
+.lightbox-prev{ left:18px; }
+.lightbox-next{ right:18px; }
+
+.lightbox-counter{
+    position:fixed;
+    bottom:18px;
+    left:50%;
+    transform:translateX(-50%);
+    background:rgba(0,0,0,0.78);
+    color:#fff;
+    padding:5px 12px;
+    border-radius:14px;
+    font-size:13px;
+}
+
 footer{
     border-top:1px solid #222;
     padding:35px 20px;
@@ -464,12 +469,13 @@ footer{
     margin-top:60px;
 }
 
-footer p{
-    color:#888;
-}
+footer p{ color:#888; }
 
 @media(max-width:768px){
     .shop-title{ font-size:30px; }
+    .lightbox-nav{ width:40px; height:40px; font-size:16px; }
+    .lightbox-prev{ left:10px; }
+    .lightbox-next{ right:10px; }
 }
 </style>
 </head>
@@ -568,6 +574,15 @@ footer p{
     </div>
 </div>
 
+<!-- Fullscreen Image Lightbox -->
+<div class="lightbox-overlay" id="imageLightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous">&#9664;</button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="Product preview">
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next">&#9654;</button>
+    <span class="lightbox-counter" id="lightboxCounter">1/1</span>
+</div>
+
 <footer>
     <p>© 2026 Nazmul IT. All Rights Reserved.</p>
 </footer>
@@ -579,7 +594,7 @@ import {
     collection,
     query,
     where,
-    getDocs
+    onSnapshot
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -607,12 +622,8 @@ function escapeHtml(text) {
 function resolveImageUrl(url) {
     const clean = String(url || "").trim();
     if (!clean) return FALLBACK_IMAGE;
-    if (/^(https?:\/\/|data:|blob:|\/|\.\.\/)/i.test(clean)) {
-        return clean;
-    }
-    if (clean.startsWith("./")) {
-        return "../" + clean.slice(2);
-    }
+    if (/^(https?:\/\/|data:|blob:|\/|\.\.\/)/i.test(clean)) return clean;
+    if (clean.startsWith("./")) return "../" + clean.slice(2);
     return "../" + clean;
 }
 
@@ -633,67 +644,72 @@ function initSeeMoreButtons() {
     });
 }
 
-function initCarouselArrows() {
-    document.querySelectorAll(".product-card").forEach(function (card) {
+function attachCarouselDelegation() {
+    const grid = document.getElementById("productGrid");
+    if (!grid || grid.dataset.carouselBound === "1") return;
+    grid.dataset.carouselBound = "1";
+
+    grid.addEventListener("click", function (e) {
+        const btn = e.target.closest(".img-nav-btn");
+        if (!btn) return;
+        e.stopPropagation();
+
+        const card = btn.closest(".product-card");
+        if (!card) return;
+
         const docId = card.getAttribute("data-id");
         const gallery = productGalleries.get(docId) || [];
         if (gallery.length <= 1) return;
 
-        let index = 0;
         const imgEl = card.querySelector(".product-img img");
         const counterEl = card.querySelector(".img-counter");
-        const prevBtn = card.querySelector(".img-nav-btn.prev");
-        const nextBtn = card.querySelector(".img-nav-btn.next");
-
         if (!imgEl) return;
 
-      imgEl.addEventListener("error", function () {
-            console.warn("FAILED IMG:", imgEl.src);
-            if (imgEl.dataset.fallbackApplied === "1") return;
-            imgEl.dataset.fallbackApplied = "1";
-            imgEl.src = FALLBACK_IMAGE;
-        });
+        let currentIndex = parseInt(card.dataset.imgIndex || "0", 10);
+        if (Number.isNaN(currentIndex)) currentIndex = 0;
 
-    function updateSlide(nextIndex) {
-            index = (nextIndex + gallery.length) % gallery.length;
-            const nextUrl = gallery[index];
-            console.log("Carousel slide:", docId, index + 1, "->", nextUrl);
-            imgEl.dataset.fallbackApplied = "0";
-        
-            imgEl.src = nextUrl;
-            if (counterEl) counterEl.textContent = (index + 1) + "/" + gallery.length;
-        }
+        const delta = btn.classList.contains("next") ? 1 : -1;
+        currentIndex = (currentIndex + delta + gallery.length) % gallery.length;
 
-        if (prevBtn) {
-            prevBtn.addEventListener("click", function (e) {
-                e.stopPropagation();
-                updateSlide(index - 1);
-            });
-        }
-        if (nextBtn) {
-            nextBtn.addEventListener("click", function (e) {
-                e.stopPropagation();
-                updateSlide(index + 1);
-            });
+        card.dataset.imgIndex = String(currentIndex);
+        imgEl.dataset.fallbackApplied = "0";
+        imgEl.src = gallery[currentIndex];
+
+        if (counterEl) {
+            counterEl.textContent = (currentIndex + 1) + "/" + gallery.length;
         }
     });
+
+    grid.addEventListener("error", function (e) {
+        const imgEl = e.target;
+        if (!(imgEl instanceof HTMLImageElement) || !imgEl.closest(".product-img")) return;
+        if (imgEl.dataset.fallbackApplied === "1") return;
+        imgEl.dataset.fallbackApplied = "1";
+        imgEl.src = FALLBACK_IMAGE;
+    }, true);
 }
 
-async function loadProductsFromFirestore() {
+function listenToProductsFromFirestore() {
     const grid = document.getElementById("productGrid");
     if (!grid) return;
 
-    try {
-        const q = query(
-            collection(db, "nazmulitshop"),
-            where("isActive", "==", true)
-        );
-        const snapshot = await getDocs(q);
+    const q = query(
+        collection(db, "nazmulitshop"),
+        where("isActive", "==", true)
+    );
 
+    onSnapshot(q, function (snapshot) {
         if (snapshot.empty) {
             grid.innerHTML = `<p class="shop-status">No active products available right now.</p>`;
             return;
         }
+
+        const previousIndexMap = new Map();
+        document.querySelectorAll(".product-card").forEach(function (card) {
+            const id = card.getAttribute("data-id");
+            const idx = parseInt(card.dataset.imgIndex || "0", 10);
+            if (id && !Number.isNaN(idx)) previousIndexMap.set(id, idx);
+        });
 
         productGalleries.clear();
 
@@ -718,20 +734,23 @@ async function loadProductsFromFirestore() {
 
             productGalleries.set(doc.id, gallery);
 
+            const savedIndex = previousIndexMap.get(doc.id) || 0;
+            const activeIndex = savedIndex < gallery.length ? savedIndex : 0;
+
             const hasMultiple = gallery.length > 1;
             const arrowsHtml = hasMultiple
                 ? `
                     <button type="button" class="img-nav-btn prev" aria-label="Previous image">&#9664;</button>
                     <button type="button" class="img-nav-btn next" aria-label="Next image">&#9654;</button>
-                    <span class="img-counter">1/${gallery.length}</span>
+                    <span class="img-counter">${activeIndex + 1}/${gallery.length}</span>
                   `
                 : "";
 
             return `
-                <div class="product-card" data-id="${escapeHtml(doc.id)}" data-name="${escapeHtml(title)}" data-price="${escapeHtml(numericPrice.toFixed(2))}">
+                <div class="product-card" data-id="${escapeHtml(doc.id)}" data-name="${escapeHtml(title)}" data-price="${escapeHtml(numericPrice.toFixed(2))}" data-img-index="${activeIndex}">
                     <div>
                         <div class="product-img">
-                            <img src="${escapeHtml(gallery[0])}" alt="${escapeHtml(title)}" onerror="this.onerror=null;this.src='${escapeHtml(FALLBACK_IMAGE)}';">
+                            <img src="${escapeHtml(gallery[activeIndex])}" alt="${escapeHtml(title)}">
                             ${arrowsHtml}
                         </div>
                         <span class="product-category">${escapeHtml(category)}</span>
@@ -752,14 +771,16 @@ async function loadProductsFromFirestore() {
 
         grid.innerHTML = cardsHtml.join("");
         initSeeMoreButtons();
-        initCarouselArrows();
-    } catch (error) {
-        console.error("Failed to load products:", error);
+        attachCarouselDelegation();
+    }, function (error) {
+        console.error("Failed to stream products:", error);
         grid.innerHTML = `<p class="shop-status">Could not load products right now.</p>`;
-    }
+    });
 }
 
 document.addEventListener("DOMContentLoaded", function () {
+    const productGrid = document.getElementById("productGrid");
+
     const modal = document.getElementById("checkoutModal");
     const closeModalBtn = document.getElementById("closeModalBtn");
     const doneModalBtn = document.getElementById("doneModalBtn");
@@ -781,6 +802,87 @@ document.addEventListener("DOMContentLoaded", function () {
     const addressError = document.getElementById("addressError");
     const trackingNumberBadge = document.getElementById("trackingNumberBadge");
     const orderConfirmationDetails = document.getElementById("orderConfirmationDetails");
+
+    const lightbox = document.getElementById("imageLightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxClose = document.getElementById("lightboxClose");
+    const lightboxPrev = document.getElementById("lightboxPrev");
+    const lightboxNext = document.getElementById("lightboxNext");
+    const lightboxCounter = document.getElementById("lightboxCounter");
+
+    let activeGallery = [];
+    let activeGalleryIndex = 0;
+    let activeCardDocId = "";
+
+    function renderLightbox() {
+        if (!activeGallery.length) return;
+        lightboxImg.src = activeGallery[activeGalleryIndex];
+        const showNav = activeGallery.length > 1;
+        lightboxPrev.style.display = showNav ? "block" : "none";
+        lightboxNext.style.display = showNav ? "block" : "none";
+        lightboxCounter.style.display = showNav ? "block" : "none";
+        lightboxCounter.textContent = (activeGalleryIndex + 1) + "/" + activeGallery.length;
+
+        const card = document.querySelector(`.product-card[data-id="${CSS.escape(activeCardDocId)}"]`);
+        if (card) {
+            card.dataset.imgIndex = String(activeGalleryIndex);
+            const cardImg = card.querySelector(".product-img img");
+            const cardCounter = card.querySelector(".img-counter");
+            if (cardImg) {
+                cardImg.dataset.fallbackApplied = "0";
+                cardImg.src = activeGallery[activeGalleryIndex];
+            }
+            if (cardCounter) {
+                cardCounter.textContent = (activeGalleryIndex + 1) + "/" + activeGallery.length;
+            }
+        }
+    }
+
+    function openLightbox(docId, startIndex) {
+        const gallery = productGalleries.get(docId) || [];
+        if (!gallery.length) return;
+        activeCardDocId = docId;
+        activeGallery = gallery;
+        activeGalleryIndex = Math.max(0, Math.min(startIndex, gallery.length - 1));
+        renderLightbox();
+        lightbox.classList.add("active");
+        lightbox.setAttribute("aria-hidden", "false");
+    }
+
+    function closeLightbox() {
+        lightbox.classList.remove("active");
+        lightbox.setAttribute("aria-hidden", "true");
+    }
+
+    productGrid.addEventListener("click", function (e) {
+        if (e.target.closest(".img-nav-btn") || e.target.closest(".img-counter")) return;
+        const imgEl = e.target.closest(".product-img img");
+        if (!imgEl) return;
+        const card = imgEl.closest(".product-card");
+        if (!card) return;
+        const docId = card.getAttribute("data-id");
+        const idx = parseInt(card.dataset.imgIndex || "0", 10) || 0;
+        openLightbox(docId, idx);
+    });
+
+    lightboxPrev.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (!activeGallery.length) return;
+        activeGalleryIndex = (activeGalleryIndex - 1 + activeGallery.length) % activeGallery.length;
+        renderLightbox();
+    });
+
+    lightboxNext.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (!activeGallery.length) return;
+        activeGalleryIndex = (activeGalleryIndex + 1) % activeGallery.length;
+        renderLightbox();
+    });
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", function (e) {
+        if (e.target === lightbox) closeLightbox();
+    });
 
     const orderState = {
         name: "",
@@ -814,9 +916,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     orderQuantityInput.addEventListener("input", function () {
         const cleaned = String(orderQuantityInput.value || "").replace(/[^0-9]/g, "");
-        if (orderQuantityInput.value !== cleaned) {
-            orderQuantityInput.value = cleaned;
-        }
+        if (orderQuantityInput.value !== cleaned) orderQuantityInput.value = cleaned;
         const q = readPositiveQty();
         if (q >= 1) {
             orderState.qty = q;
@@ -838,10 +938,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const name = (card && card.getAttribute("data-name")) ||
             (h3 ? h3.textContent.trim() : "Selected Item");
-
         const rawPrice = (card && card.getAttribute("data-price")) ||
             (priceEl ? priceEl.textContent.replace(/[^0-9.]/g, "") : "0");
-
         const unitPrice = parseFloat(rawPrice) || 0;
 
         orderState.name = name;
@@ -872,9 +970,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
     closeModalBtn.addEventListener("click", closeCheckout);
     doneModalBtn.addEventListener("click", closeCheckout);
-
     modal.addEventListener("click", function (e) {
         if (e.target === modal) closeCheckout();
+    });
+
+    document.addEventListener("keydown", function (e) {
+        if (lightbox.classList.contains("active")) {
+            if (e.key === "Escape") closeLightbox();
+            if (e.key === "ArrowLeft") lightboxPrev.click();
+            if (e.key === "ArrowRight") lightboxNext.click();
+            return;
+        }
+        if (e.key === "Escape" && modal.classList.contains("active")) {
+            closeCheckout();
+        }
     });
 
     addressForm.addEventListener("submit", function (e) {
@@ -889,15 +998,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const addressVal = exactAddress.value.trim();
         const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
 
-        if (
-            qtyVal < 1 ||
-            !nameVal ||
-            !emailValid ||
-            !phoneVal ||
-            !countryVal ||
-            !stateVal ||
-            !addressVal
-        ) {
+        if (qtyVal < 1 || !nameVal || !emailValid || !phoneVal || !countryVal || !stateVal || !addressVal) {
             addressError.style.display = "block";
             return;
         }
@@ -929,7 +1030,7 @@ document.addEventListener("DOMContentLoaded", function () {
             escapeHtml(c.state) + ", " + escapeHtml(c.country);
     });
 
-    loadProductsFromFirestore();
+    listenToProductsFromFirestore();
 });
 </script>
 </body>
