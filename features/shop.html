@@ -181,6 +181,16 @@ nav a:hover{
     z-index:2;
 }
 
+/* Category + Display-Only Color Chips */
+.product-meta-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:10px;
+}
+
 .product-category{
     display:inline-block;
     font-size:12px;
@@ -189,15 +199,78 @@ nav a:hover{
     border:1px solid rgba(255,140,0,0.25);
     padding:4px 10px;
     border-radius:20px;
-    margin-bottom:10px;
     width:fit-content;
+    white-space:nowrap;
 }
 
-.product-card h3{
-    color:#fff;
-    margin-bottom:10px;
-    font-size:21px;
+.color-chips{
+    display:flex;
+    align-items:center;
+    gap:5px;
+    flex-wrap:wrap;
 }
+
+.color-chip{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    padding:3px 8px;
+    border-radius:999px;
+    border:1px solid #2d2d2d;
+    background:#171717;
+    color:#d1d5db;
+    font-size:11.5px;
+    cursor:default;
+    user-select:none;
+}
+
+.color-dot{
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:var(--chip-color, #ff8800);
+    border:1px solid rgba(255,255,255,0.35);
+    flex-shrink:0;
+}
+
+.color-chip-label{
+    max-width:68px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+/* Title 1-Line Clamp + See More / See Less */
+.product-title{
+    color:#fff;
+    margin-bottom:4px;
+    font-size:21px;
+    line-height:1.35;
+    display:-webkit-box;
+    -webkit-line-clamp:1;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+}
+
+.product-title.expanded{
+    display:block;
+    -webkit-line-clamp:unset;
+    overflow:visible;
+}
+
+.title-see-more-btn{
+    display:none;
+    background:none;
+    border:none;
+    color:#ff8c00;
+    font-size:12.5px;
+    font-weight:bold;
+    cursor:pointer;
+    padding:0 0 10px 0;
+    text-align:left;
+}
+
+.title-see-more-btn:hover{ text-decoration:underline; }
 
 .product-desc{
     color:#bbb;
@@ -353,7 +426,8 @@ nav a:hover{
 }
 
 .form-group input,
-.form-group textarea{
+.form-group textarea,
+.form-group select{
     width:100%;
     background:#0a0a0a;
     border:1px solid #2b2b2b;
@@ -372,7 +446,9 @@ input[type="number"]::-webkit-inner-spin-button{
 }
 
 input[type="number"]{ -moz-appearance:textfield; appearance:textfield; }
-.form-group input:focus, .form-group textarea:focus{ border-color:#ff8800; }
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus{ border-color:#ff8800; }
 .form-group textarea{ min-height:76px; resize:vertical; }
 
 .form-error{ color:#ff5555; font-size:13px; margin-bottom:12px; display:none; }
@@ -520,8 +596,7 @@ footer p{ color:#888; }
             </div>
             <span class="selected-product-price" id="modalTotalPrice">$0.00</span>
         </div>
-
-        <form id="addressStepForm" novalidate>
+<form id="addressStepForm" novalidate>
             <div class="form-row">
                 <div class="form-group">
                     <label for="custName">Full Name *</label>
@@ -533,15 +608,22 @@ footer p{ color:#888; }
                 </div>
             </div>
 
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="custEmail">Email Address *</label>
-                    <input type="email" id="custEmail" placeholder="alex.morgan@example.com" required>
-                </div>
+            <div class="form-row" id="phoneAndColorRow">
                 <div class="form-group">
                     <label for="custPhone">Phone Number *</label>
                     <input type="tel" id="custPhone" placeholder="+1 555-234-5678" required>
                 </div>
+                <div class="form-group" id="selectedColorRow">
+                    <label for="orderColorSelect">Color *</label>
+                    <select id="orderColorSelect" required>
+                        <option value="" disabled selected>-- Choose a color --</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="custEmail">Email Address *</label>
+                <input type="email" id="custEmail" placeholder="alex.morgan@example.com" required>
             </div>
 
             <div class="form-row">
@@ -560,7 +642,7 @@ footer p{ color:#888; }
                 <textarea id="exactAddress" placeholder="742 Sunset Blvd, Apt 4B, Los Angeles, CA 90028" required></textarea>
             </div>
 
-            <div class="form-error" id="addressError">Please enter a valid quantity (1 or more), all required fields, and a valid email.</div>
+            <div class="form-error" id="addressError">Please select a color, enter a valid quantity (1 or more), fill all required fields, and enter a valid email.</div>
 
             <button type="submit" class="buy-btn" id="continueToPaymentBtn">Confirm & Continue to Payment</button>
         </form>
@@ -612,6 +694,7 @@ const db = getFirestore(app);
 
 const FALLBACK_IMAGE = "../products/1p.jpg";
 const productGalleries = new Map();
+const productColorsMap = new Map();
 
 function escapeHtml(text) {
     const div = document.createElement("div");
@@ -627,20 +710,81 @@ function resolveImageUrl(url) {
     return "../" + clean;
 }
 
-function initSeeMoreButtons() {
-    document.querySelectorAll(".product-card").forEach(function (card) {
-        const desc = card.querySelector(".product-desc");
-        const btn = card.querySelector(".see-more-btn");
-        if (!desc || !btn) return;
+function normalizeColors(rawColors) {
+    let list = [];
+    if (Array.isArray(rawColors)) {
+        list = rawColors;
+    } else if (typeof rawColors === "string" && rawColors.trim()) {
+        list = rawColors.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+    }
 
-        if (desc.scrollHeight > desc.clientHeight + 2) {
-            btn.style.display = "inline-block";
+    const colorMap = {
+        black: "#1c1c1e",
+        white: "#e5e7eb",
+        silver: "#cbd5e1",
+        gray: "#6b7280",
+        grey: "#6b7280",
+        blue: "#2563eb",
+        navy: "#1e3a8a",
+        red: "#dc2626",
+        green: "#16a34a",
+        orange: "#ff8800",
+        tan: "#c68b59",
+        gold: "#eab308",
+        pink: "#ec4899",
+        purple: "#9333ea"
+    };
+
+    return list.slice(0, 3).map(function (item) {
+        if (typeof item === "string") {
+            const key = item.toLowerCase();
+            return { name: item, hex: colorMap[key] || "#ff8800" };
+        }
+        const name = String(item?.name || item?.label || "Color").trim();
+        const hex = String(item?.hex || item?.color || colorMap[name.toLowerCase()] || "#ff8800").trim();
+        return { name, hex };
+    });
+}
+
+function initClampButtons() {
+    document.querySelectorAll(".product-card").forEach(function (card) {
+        const title = card.querySelector(".product-title");
+        const titleBtn = card.querySelector(".title-see-more-btn");
+        if (title && titleBtn) {
+            const wasExpanded = title.classList.contains("expanded");
+            title.classList.remove("expanded");
+            const overflows = title.scrollHeight > title.clientHeight + 2;
+            titleBtn.style.display = overflows ? "inline-block" : "none";
+            if (wasExpanded && overflows) title.classList.add("expanded");
+            titleBtn.textContent = title.classList.contains("expanded") ? "See Less" : "See More";
+
+            if (titleBtn.dataset.bound !== "1") {
+                titleBtn.dataset.bound = "1";
+                titleBtn.addEventListener("click", function () {
+                    const expanded = title.classList.toggle("expanded");
+                    titleBtn.textContent = expanded ? "See Less" : "See More";
+                });
+            }
         }
 
-        btn.addEventListener("click", function () {
-            const expanded = desc.classList.toggle("expanded");
-            btn.textContent = expanded ? "See Less" : "See More";
-        });
+        const desc = card.querySelector(".product-desc");
+        const btn = card.querySelector(".see-more-btn");
+        if (desc && btn) {
+            const wasExpanded = desc.classList.contains("expanded");
+            desc.classList.remove("expanded");
+            const overflows = desc.scrollHeight > desc.clientHeight + 2;
+            btn.style.display = overflows ? "inline-block" : "none";
+            if (wasExpanded && overflows) desc.classList.add("expanded");
+            btn.textContent = desc.classList.contains("expanded") ? "See Less" : "See More";
+
+            if (btn.dataset.bound !== "1") {
+                btn.dataset.bound = "1";
+                btn.addEventListener("click", function () {
+                    const expanded = desc.classList.toggle("expanded");
+                    btn.textContent = expanded ? "See Less" : "See More";
+                });
+            }
+        }
     });
 }
 
@@ -712,6 +856,7 @@ function listenToProductsFromFirestore() {
         });
 
         productGalleries.clear();
+        productColorsMap.clear();
 
         const cardsHtml = snapshot.docs.map(function (doc) {
             const p = doc.data() || {};
@@ -720,6 +865,25 @@ function listenToProductsFromFirestore() {
             const description = p.description || "";
             const shippingEstimate = p.shippingEstimate || "Est. 7–15 days";
             const numericPrice = typeof p.price === "number" ? p.price : (parseFloat(p.price) || 0);
+
+            const colors = normalizeColors(p.colors);
+            const colorNames = colors.map(function (c) { return c.name; });
+            productColorsMap.set(doc.id, colorNames);
+
+            const chipsHtml = colors.length
+                ? `
+                    <div class="color-chips" aria-label="Available Colors">
+                        ${colors.map(function (c) {
+                            return `
+                                <span class="color-chip" title="${escapeHtml(c.name)}">
+                                    <span class="color-dot" style="--chip-color:${escapeHtml(c.hex)};"></span>
+                                    <span class="color-chip-label">${escapeHtml(c.name)}</span>
+                                </span>
+                            `;
+                        }).join("")}
+                    </div>
+                `
+                : "";
 
             const rawImages = Array.isArray(p.images) && p.images.length
                 ? p.images
@@ -753,8 +917,12 @@ function listenToProductsFromFirestore() {
                             <img src="${escapeHtml(gallery[activeIndex])}" alt="${escapeHtml(title)}">
                             ${arrowsHtml}
                         </div>
-                        <span class="product-category">${escapeHtml(category)}</span>
-                        <h3>${escapeHtml(title)}</h3>
+                        <div class="product-meta-top">
+                            <span class="product-category">${escapeHtml(category)}</span>
+                            ${chipsHtml}
+                        </div>
+                        <h3 class="product-title">${escapeHtml(title)}</h3>
+                        <button type="button" class="title-see-more-btn">See More</button>
                         <p class="product-desc">${escapeHtml(description)}</p>
                         <button type="button" class="see-more-btn">See More</button>
                     </div>
@@ -770,7 +938,8 @@ function listenToProductsFromFirestore() {
         });
 
         grid.innerHTML = cardsHtml.join("");
-        initSeeMoreButtons();
+        requestAnimationFrame(initClampButtons);
+        document.fonts?.ready.then(initClampButtons);
         attachCarouselDelegation();
     }, function (error) {
         console.error("Failed to stream products:", error);
@@ -787,6 +956,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const modalProductName = document.getElementById("modalProductName");
     const modalUnitPriceText = document.getElementById("modalUnitPriceText");
     const modalTotalPrice = document.getElementById("modalTotalPrice");
+    const selectedColorRow = document.getElementById("selectedColorRow");
+    const orderColorSelect = document.getElementById("orderColorSelect");
 
     const addressForm = document.getElementById("addressStepForm");
     const successBox = document.getElementById("orderSuccessBox");
@@ -886,6 +1057,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const orderState = {
         name: "",
+        color: "",
         unitPrice: 0,
         qty: 1,
         total: 0,
@@ -909,10 +1081,16 @@ document.addEventListener("DOMContentLoaded", function () {
         const activeQty = qtyToShow && qtyToShow >= 1 ? qtyToShow : 1;
         const activeTotal = orderState.unitPrice * activeQty;
         modalProductName.textContent = orderState.name || "Selected Item";
+        const colorPart = orderState.color ? "Color: " + orderState.color + " · " : "";
         modalUnitPriceText.textContent =
-            "Unit Price: $" + orderState.unitPrice.toFixed(2) + " × " + activeQty;
+            colorPart + "Unit Price: $" + orderState.unitPrice.toFixed(2) + " × " + activeQty;
         modalTotalPrice.textContent = "$" + activeTotal.toFixed(2);
     }
+
+    orderColorSelect.addEventListener("change", function () {
+        orderState.color = orderColorSelect.value;
+        renderOrderSummary(readPositiveQty() || 1);
+    });
 
     orderQuantityInput.addEventListener("input", function () {
         const cleaned = String(orderQuantityInput.value || "").replace(/[^0-9]/g, "");
@@ -935,6 +1113,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function startCheckout(card) {
         const h3 = card ? card.querySelector("h3") : null;
         const priceEl = card ? card.querySelector(".product-price") : null;
+        const docId = card ? card.getAttribute("data-id") : "";
 
         const name = (card && card.getAttribute("data-name")) ||
             (h3 ? h3.textContent.trim() : "Selected Item");
@@ -942,7 +1121,19 @@ document.addEventListener("DOMContentLoaded", function () {
             (priceEl ? priceEl.textContent.replace(/[^0-9.]/g, "") : "0");
         const unitPrice = parseFloat(rawPrice) || 0;
 
+        const availableColors = productColorsMap.get(docId) || [];
+        const colorsForSelect = availableColors.length > 0 ? availableColors : ["Default"];
+
+        selectedColorRow.style.display = "block";
+        orderColorSelect.required = true;
+        orderColorSelect.innerHTML =
+            `<option value="" disabled selected>-- Choose a color --</option>` +
+            colorsForSelect.map(function (c) {
+                return `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`;
+            }).join("");
+
         orderState.name = name;
+        orderState.color = "";
         orderState.unitPrice = unitPrice;
         orderState.qty = 1;
         orderState.total = unitPrice;
@@ -986,9 +1177,12 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
+    window.addEventListener("resize", initClampButtons, { passive: true });
+
     addressForm.addEventListener("submit", function (e) {
         e.preventDefault();
 
+        const colorInvalid = orderColorSelect.required && !orderColorSelect.value;
         const qtyVal = readPositiveQty();
         const nameVal = custName.value.trim();
         const emailVal = custEmail.value.trim();
@@ -998,12 +1192,13 @@ document.addEventListener("DOMContentLoaded", function () {
         const addressVal = exactAddress.value.trim();
         const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
 
-        if (qtyVal < 1 || !nameVal || !emailValid || !phoneVal || !countryVal || !stateVal || !addressVal) {
+        if (colorInvalid || qtyVal < 1 || !nameVal || !emailValid || !phoneVal || !countryVal || !stateVal || !addressVal) {
             addressError.style.display = "block";
             return;
         }
 
         addressError.style.display = "none";
+        orderState.color = orderColorSelect.value || "";
         orderState.qty = qtyVal;
         orderState.total = orderState.unitPrice * qtyVal;
         orderState.customer = {
@@ -1023,6 +1218,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const c = orderState.customer;
         orderConfirmationDetails.innerHTML =
             "<strong>Product:</strong> " + escapeHtml(orderState.name) + "<br>" +
+            (orderState.color ? "<strong>Color:</strong> " + escapeHtml(orderState.color) + "<br>" : "") +
             "<strong>Quantity:</strong> " + escapeHtml(orderState.qty) + "<br>" +
             "<strong>Total Amount:</strong> $" + escapeHtml(orderState.total.toFixed(2)) + "<br>" +
             "<strong>Customer:</strong> " + escapeHtml(c.name) + " (" + escapeHtml(c.phone) + ")<br>" +
